@@ -9,6 +9,23 @@
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 </head>
 <body>
+<div id="loading" class="loading" role="status" aria-live="polite" aria-label="Bond Gold loading">
+  <div class="loading-logo" aria-hidden="true">
+    <svg viewBox="0 0 220 180">
+      <circle class="spark s1" cx="45" cy="48" r="5"/><circle class="spark s2" cx="178" cy="42" r="4"/><circle class="spark s3" cx="160" cy="82" r="3"/>
+      <g class="pickaxe"><path d="M132 18 Q176 34 188 72 Q164 48 128 42 Z" fill="#d8dee9"/><rect x="118" y="34" width="12" height="82" rx="6" transform="rotate(28 124 75)" fill="#8a5a1d"/></g>
+      <path d="M35 118 Q110 82 185 118 L172 148 Q110 132 48 148 Z" fill="#6b4210"/>
+      <circle class="coin-pop c1" cx="72" cy="104" r="15"/><circle class="coin-pop c2" cx="112" cy="94" r="18"/><circle class="coin-pop c3" cx="148" cy="106" r="13"/>
+      <text x="112" y="101" text-anchor="middle" font-size="20" font-weight="800" fill="#7c4a12">π</text>
+      <circle class="dirt d1" cx="58" cy="142" r="5"/><circle class="dirt d2" cx="96" cy="150" r="4"/><circle class="dirt d3" cx="142" cy="144" r="6"/>
+    </svg>
+  </div>
+  <strong>Bond Gold</strong>
+  <p data-i18n="loadingDig">Sedang menggali harta…</p>
+  <div class="loading-bar" aria-hidden="true"><i id="loading-fill"></i></div>
+  <b id="loading-percent">0%</b>
+  <small data-i18n="disclaimer">Poin hanya simulasi dan hiburan. Bukan uang, tidak dijamin bisa ditukar Pi.</small>
+</div>
 <header class="topbar">
   <div class="brand"><span class="coin">π</span><div><strong>Bond Gold</strong><small data-i18n="tagline">Gali harta · Pi Testnet</small></div></div>
   <div class="top-actions">
@@ -50,13 +67,19 @@
   <section class="panel" id="panel-profile">
     <h2 data-i18n="profileTitle">Profil</h2>
     <dl>
+      <dt data-i18n="username">Username Pi</dt><dd id="profile-username">—</dd>
+      <dt>UID Pi</dt><dd id="profile-uid">—</dd>
       <dt data-i18n="points">Poin Bond Gold (simulasi)</dt><dd id="profile-points">0 BG</dd>
       <dt data-i18n="totalDigs">Total galian</dt><dd id="profile-digs">0</dd>
       <dt data-i18n="bestFind">Temuan terbesar</dt><dd id="profile-best">0 BG</dd>
       <dt data-i18n="status">Status</dt><dd>Pi Testnet · <span data-i18n="simulation">simulasi</span></dd>
     </dl>
     <button id="reset" class="ghost" type="button" data-i18n="reset">Reset poin lokal</button>
-    <p class="links"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+    <h3 data-i18n="settings">Pengaturan</h3>
+    <label class="setting"><span data-i18n="language">Bahasa</span>
+      <select id="language-select"><option value="id">Indonesia</option><option value="en">English</option></select>
+    </label>
+    <p class="links"><a href="license.html" data-i18n="license">Lisensi</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
     <p class="disclaimer" data-i18n="disclaimer">Poin hanya simulasi dan hiburan. Bukan uang, tidak dijamin bisa ditukar Pi.</p>
   </section>
 </main>

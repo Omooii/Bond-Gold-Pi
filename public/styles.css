@@ -34,3 +34,22 @@ dt{color:#d8c690}dd{margin:0;font-weight:800;text-align:right}
 .bottomnav button{background:transparent;color:#d8c690;border-radius:16px;padding:8px 2px;font-size:19px}
 .bottomnav button span{display:block;font-size:12px;font-weight:700}
 .bottomnav button.active{background:#f5c542;color:#3a2600}
+.loading{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 32%,#4a2f7d,#17102a 68%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;transition:opacity .45s,visibility .45s}
+.loading.done{opacity:0;visibility:hidden;pointer-events:none}
+.loading strong{font-size:34px;color:#ffe89a}.loading p{margin:0;color:#d8c690;font-weight:700}.loading small{color:#b9a678;max-width:320px}
+.loading-logo{width:min(260px,72vw)}.loading-logo svg{width:100%;overflow:visible}
+.pickaxe{transform-origin:124px 74px;animation:digswing .72s ease-in-out infinite alternate}
+@keyframes digswing{from{transform:rotate(-13deg)}to{transform:rotate(17deg)}}
+.coin-pop{fill:#f5c542;stroke:#b8860b;stroke-width:3;animation:coinpop .72s ease-in-out infinite alternate}
+.c2{animation-delay:.12s}.c3{animation-delay:.24s}
+@keyframes coinpop{from{transform:translateY(5px)}to{transform:translateY(-7px)}}
+.spark{fill:#ffe89a;animation:sparkle .8s ease-in-out infinite alternate}.s2{animation-delay:.2s}.s3{animation-delay:.4s}
+@keyframes sparkle{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.25)}}
+.dirt{fill:#a86a1c;animation:dirtjump .72s ease-in-out infinite alternate}.d2{animation-delay:.15s}.d3{animation-delay:.3s}
+@keyframes dirtjump{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+.loading-bar{width:min(300px,80vw);height:14px;background:#241547;border:1px solid #f5c54288;border-radius:999px;overflow:hidden}
+.loading-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b8860b,#f5c542,#ffe89a);border-radius:999px;transition:width .12s linear}
+#loading-percent{color:#ffd970;font-size:18px}
+.setting{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#241547;border:1px solid #4a2f7d;border-radius:16px;padding:14px;margin:10px 0}
+.setting select{font:inherit;border-radius:999px;padding:9px 12px;border:1px solid #f5c542;background:#17102a;color:#ffe89a}
+@media (prefers-reduced-motion:reduce){.pickaxe,.coin-pop,.spark,.dirt{animation:none}.loading{transition:none}}

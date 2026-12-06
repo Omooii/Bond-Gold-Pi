@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process";
 const root = new URL("..", import.meta.url).pathname;
 const required = [
   "public/index.html", "public/app.js", "public/styles.css",
-  "public/privacy.html", "public/terms.html", "public/_headers", "README.md",
+  "public/privacy.html", "public/terms.html", "public/license.html", "public/_headers", "README.md",
 ];
 let failed = 0;
 for (const f of required) {
@@ -13,7 +13,7 @@ for (const f of required) {
 execFileSync("node", ["--check", root + "public/app.js"]);
 const html = readFileSync(root + "public/index.html", "utf8");
 const js = readFileSync(root + "public/app.js", "utf8");
-for (const needle of ["tidak dijamin bisa ditukar Pi", "sdk.minepi.com", "panel-dig", "panel-checkin", "panel-quest"]) {
+for (const needle of ["tidak dijamin bisa ditukar Pi", "sdk.minepi.com", "panel-dig", "panel-checkin", "panel-quest", "loading-fill", "Sedang menggali harta", "profile-username", "language-select", "license.html", "privacy.html", "terms.html"]) {
   if (!html.includes(needle) && !js.includes(needle)) { console.error("MISSING TEXT", needle); failed++; }
 }
 if (/private.?key|seed phrase.*=|api[_-]?key\s*=\s*["'][^"']+/i.test(js)) {

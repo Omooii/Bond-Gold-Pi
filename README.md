@@ -9,9 +9,11 @@ Prototipe aplikasi kedua Pi Next: game **tap-to-earn gali harta karun** bertema 
 - **Gali** — tombol gali besar, temuan poin acak, energi 50 (terisi 1/menit)
 - **Check-in harian** — runtutan 7 hari, hadiah poin naik
 - **Quest contoh** — gali 10x, check-in pertama, temuan besar, follow contoh (testnet, tidak wajib follow akun asli)
-- **Profil** — poin, total galian, temuan terbesar, reset lokal
-- **Login Pi** — placeholder Pi SDK pola AgentPay Wallet (`sandbox: true` hanya di localhost/Pi Sandbox; mati di frontend terdeploy). Belum ada verifikasi token server-side.
-- Bahasa **ID/EN**, UI mobile kompak, menu bawah menonjol, tanpa scroll panjang
+- **Loading awal** — animasi logo sedang menggali harta dengan progress bar sampai penuh, lalu masuk game
+- **Profil** — username + UID Pi setelah login, poin, total galian, temuan terbesar, reset lokal
+- **Pengaturan** — bahasa **ID/EN**, tautan **Lisensi**, **Privacy**, **Terms**
+- **Login Pi** — Pi SDK pola AgentPay Wallet di Pi Browser (`sandbox: true` hanya di localhost/Pi Sandbox; mati di frontend terdeploy). Username tampil di Profil. Belum ada verifikasi token server-side.
+- UI mobile kompak, menu bawah menonjol, tanpa scroll panjang
 - State permainan lokal di `localStorage` browser
 
 ## Jalan lokal
@@ -33,7 +35,7 @@ npm test      # cek file + sintaks JS + disclaimer
 public/index.html   UI + panel Gali/Check-in/Quest/Profil
 public/app.js       logika game + login Pi placeholder + ID/EN
 public/styles.css   tema Bond Gold mobile
-public/privacy.html, terms.html, _headers (CSP)
+public/license.html, privacy.html, terms.html, _headers (CSP)
 tests/check.mjs     tes lokal sederhana
 ```
 

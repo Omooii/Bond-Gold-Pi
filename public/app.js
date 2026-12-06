@@ -6,7 +6,8 @@
 
 const STRINGS = {
   id: {
-    tagline: "Gali harta · Pi Testnet", login: "Login Pi",
+    tagline: "Gali harta · Pi Testnet", login: "Login Pi", loadingDig: "Sedang menggali harta…",
+    username: "Username Pi", settings: "Pengaturan", language: "Bahasa", license: "Lisensi", notLoggedIn: "Belum login",
     points: "Poin Bond Gold (simulasi)", energy: "Energi", dig: "GALI!",
     disclaimer: "Poin hanya simulasi dan hiburan. Bukan uang, tidak dijamin bisa ditukar Pi.",
     checkinTitle: "Check-in Harian", streak: "Runtutan", days: "hari",
@@ -31,7 +32,8 @@ const STRINGS = {
     day: "Hari",
   },
   en: {
-    tagline: "Treasure dig · Pi Testnet", login: "Login Pi",
+    tagline: "Treasure dig · Pi Testnet", login: "Login Pi", loadingDig: "Digging for treasure…",
+    username: "Pi username", settings: "Settings", language: "Language", license: "License", notLoggedIn: "Not logged in",
     points: "Bond Gold points (simulation)", energy: "Energy", dig: "DIG!",
     disclaimer: "Points are simulation and entertainment only. Not money, not guaranteed convertible to Pi.",
     checkinTitle: "Daily Check-in", streak: "Streak", days: "days",
@@ -67,7 +69,7 @@ function load() {
   } catch { return {}; }
 }
 const state = Object.assign(
-  { points: 0, energy: MAX_ENERGY, digs: 0, best: 0, streak: 0, lastCheckin: "", questsDone: [], lang: "id", energyAt: Date.now() },
+  { points: 0, energy: MAX_ENERGY, digs: 0, best: 0, streak: 0, lastCheckin: "", questsDone: [], lang: "id", energyAt: Date.now(), username: "", uid: "" },
   load()
 );
 // Energy refills 1 per minute.
@@ -95,6 +97,10 @@ function render() {
     if (typeof v === "string") el.textContent = v;
   });
   $("#lang").textContent = state.lang === "id" ? "EN" : "ID";
+  $("#language-select").value = state.lang;
+  $("#profile-username").textContent = state.username || t().notLoggedIn;
+  $("#profile-uid").textContent = state.uid || "—";
+  $("#login").textContent = state.username || t().login;
   $("#points").textContent = state.points.toLocaleString();
   $("#energy").textContent = `${state.energy}/${MAX_ENERGY}`;
   $("#energy-bar").style.width = `${(state.energy / MAX_ENERGY) * 100}%`;
@@ -157,6 +163,10 @@ $("#lang").addEventListener("click", () => {
   state.lang = state.lang === "id" ? "en" : "id";
   save(); render();
 });
+$("#language-select").addEventListener("change", (event) => {
+  state.lang = event.target.value === "en" ? "en" : "id";
+  save(); render();
+});
 
 document.querySelectorAll(".bottomnav button").forEach((btn) =>
   btn.addEventListener("click", () => {
@@ -187,7 +197,10 @@ $("#login").addEventListener("click", async () => {
     ]);
     // Prototype only: no backend verification yet. Before real use, verify
     // auth.accessToken server-side against Pi API like AgentPay does.
-    authStatus.textContent = t().loginOk(auth.user?.username || auth.user?.uid || "Pi");
+    state.username = auth.user?.username || "";
+    state.uid = auth.user?.uid || "";
+    save(); render();
+    authStatus.textContent = t().loginOk(state.username || state.uid || "Pi");
   } catch (error) {
     authStatus.textContent = t().loginFail(error.message || error);
   }
@@ -195,3 +208,30 @@ $("#login").addEventListener("click", async () => {
 
 save();
 render();
+
+// Opening loading: animated digging logo until the progress bar is full.
+(function runLoading() {
+  const loading = $("#loading");
+  const fill = $("#loading-fill");
+  const percent = $("#loading-percent");
+  if (!loading || !fill || !percent) return;
+  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const duration = reduced ? 250 : 2200;
+  const started = performance.now();
+  function frame(now) {
+    const ratio = Math.min(1, (now - started) / duration);
+    const eased = 1 - Math.pow(1 - ratio, 2);
+    const value = Math.round(eased * 100);
+    fill.style.width = `${value}%`;
+    percent.textContent = `${value}%`;
+    if (ratio < 1) {
+      requestAnimationFrame(frame);
+    } else {
+      setTimeout(() => {
+        loading.classList.add("done");
+        setTimeout(() => loading.remove(), reduced ? 0 : 500);
+      }, 180);
+    }
+  }
+  requestAnimationFrame(frame);
+})();
