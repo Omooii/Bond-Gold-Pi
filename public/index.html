@@ -37,31 +37,118 @@
 
 <main>
   <section class="panel active" id="panel-dig">
-    <div class="balance">
-      <small data-i18n="points">Poin Bond Gold (simulasi)</small>
-      <strong><span id="points">0</span> <em>BG</em></strong>
-      <div class="energy"><span data-i18n="energy">Energi</span> <b id="energy">50/50</b><div class="bar"><i id="energy-bar"></i></div></div>
+    <div class="hud" aria-label="Saldo testnet">
+      <span>⛏ <b id="energy">50/50</b></span>
+      <span>◆ <b id="points">0</b> BG</span>
+      <span>₮ <b id="usdt">0</b> USDT<small>testnet</small></span>
+      <span>π <b id="testpi">0</b> Test Pi</span>
     </div>
-    <button id="dig" class="dig" type="button" aria-label="Gali">
-      <svg viewBox="0 0 200 160" aria-hidden="true"><rect x="25" y="70" width="150" height="70" rx="12" fill="#7c4a12"/><path d="M25 82 Q100 20 175 82 L175 95 L25 95 Z" fill="#a86a1c"/><rect x="88" y="78" width="24" height="34" rx="5" fill="#f5c542"/><circle cx="100" cy="92" r="6" fill="#7c4a12"/><circle cx="55" cy="58" r="13" fill="#f5c542"/><circle cx="145" cy="52" r="10" fill="#ffd970"/><circle cx="100" cy="42" r="9" fill="#f5c542"/><text x="55" y="63" text-anchor="middle" font-size="13" fill="#7c4a12">π</text></svg>
-      <span data-i18n="dig">GALI!</span>
+    <div class="energybar"><i id="energy-bar"></i></div>
+    <button id="dig" class="mine" type="button" aria-label="Ketuk layar untuk menambang bijih">
+      <svg viewBox="0 0 360 300" aria-hidden="true">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="45%"><stop offset="0" stop-color="#6d4a9e"/><stop offset=".55" stop-color="#2b1b4d"/><stop offset="1" stop-color="#120a24"/></radialGradient>
+          <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5d3410"/><stop offset=".5" stop-color="#a86a1c"/><stop offset="1" stop-color="#4a2708"/></linearGradient>
+          <linearGradient id="crystal" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#c084fc"/><stop offset="1" stop-color="#67e8f9"/></linearGradient>
+        </defs>
+        <rect width="360" height="300" fill="url(#glow)"/>
+        <path d="M0 52 Q70 8 145 34 T360 30 V0 H0Z" fill="#1d1236"/>
+        <g fill="url(#crystal)" opacity=".95">
+          <path d="M28 58 L42 18 L54 58 L42 70Z"/><path d="M58 62 L78 28 L88 64 L70 74Z" opacity=".75"/>
+          <path d="M292 62 L312 20 L326 62 L308 74Z"/><path d="M322 66 L340 36 L350 68 L334 78Z" opacity=".8"/>
+          <path d="M18 252 L34 218 L46 254 L30 264Z" fill="#34d399"/><path d="M316 258 L334 222 L348 260 L330 270Z" fill="#f59e0b"/>
+        </g>
+        <path d="M72 282 L132 92 H228 L292 282 H246 L205 132 H155 L116 282Z" fill="#0d071c"/>
+        <path d="M92 282 L148 116 M268 282 L212 116" stroke="#3b2a63" stroke-width="5"/>
+        <g stroke="url(#wood)" stroke-width="17" stroke-linecap="round">
+          <path d="M58 282 V82"/><path d="M302 282 V82"/><path d="M42 82 H318"/>
+          <path d="M58 150 L116 104 M302 150 L244 104 M58 224 L112 184 M302 224 L248 184" stroke-width="11"/>
+        </g>
+        <g><circle cx="86" cy="116" r="17" fill="#fbbf24" opacity=".28"/><rect x="78" y="104" width="16" height="24" rx="5" fill="#78350f"/><circle cx="86" cy="116" r="6" fill="#fde68a"/>
+        <circle cx="274" cy="116" r="17" fill="#fbbf24" opacity=".28"/><rect x="266" y="104" width="16" height="24" rx="5" fill="#78350f"/><circle cx="274" cy="116" r="6" fill="#fde68a"/></g>
+        <path d="M118 300 L166 190 M242 300 L194 190" stroke="#8a5a1d" stroke-width="7"/>
+        <g stroke="#5d3410" stroke-width="7" stroke-linecap="round"><path d="M126 282 H234"/><path d="M140 252 H220"/><path d="M152 226 H208"/><path d="M162 204 H198"/></g>
+        <g class="miner">
+          <circle cx="132" cy="188" r="24" fill="#f2c79b"/>
+          <path d="M106 182 Q132 150 158 182 L164 190 H100Z" fill="#f5c542"/>
+          <rect x="124" y="158" width="16" height="12" rx="4" fill="#fff7e0"/><circle cx="132" cy="164" r="4" fill="#f59e0b"/>
+          <circle cx="124" cy="190" r="3" fill="#241547"/><circle cx="142" cy="190" r="3" fill="#241547"/>
+          <path d="M124 202 Q133 207 142 202" stroke="#7c4a12" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M112 214 Q132 204 152 214 L158 252 H106Z" fill="#0ea5e9"/>
+          <path d="M150 220 L184 196" stroke="#f2c79b" stroke-width="13" stroke-linecap="round"/>
+          <g class="miner-pick"><path d="M178 166 Q214 176 226 204 Q202 184 174 184Z" fill="#d8dee9"/><rect x="176" y="178" width="9" height="58" rx="4" transform="rotate(-38 180 207)" fill="#8a5a1d"/></g>
+          <path d="M116 252 L110 278 M148 252 L156 278" stroke="#334155" stroke-width="13" stroke-linecap="round"/>
+        </g>
+        <g class="ore">
+          <ellipse cx="238" cy="262" rx="48" ry="18" fill="#475569"/>
+          <path d="M208 262 L226 208 L244 262Z" fill="url(#crystal)"/>
+          <path d="M232 262 L254 192 L272 262Z" fill="url(#crystal)" opacity=".9"/>
+          <path d="M256 262 L276 222 L290 262Z" fill="#67e8f9" opacity=".85"/>
+          <path d="M196 262 L210 232 L222 262Z" fill="#a78bfa"/>
+        </g>
+        <text id="pow" x="205" y="166" text-anchor="middle" class="pow">POW!</text>
+      </svg>
+      <span class="mine-caption" data-i18n="tapMine">Ketuk layar untuk menambang bijih!</span>
+      <span class="tool-chip"><span data-i18n="tool">Alat</span>: <b id="tool-name">—</b> · x<b id="tool-power">1</b></span>
     </button>
     <p id="dig-result" class="result" role="status"></p>
+    <div class="quick-actions">
+      <button type="button" data-goto="panel-quest">📋<span data-i18n="dailyTasks">Tugas harian</span></button>
+      <button type="button" data-goto="panel-spin">🎡<span>Spin</span></button>
+      <button type="button" data-goto="panel-tool">🎁<span data-i18n="boxTool">Box &amp; Alat</span></button>
+    </div>
     <p class="disclaimer" data-i18n="disclaimer">Poin hanya simulasi dan hiburan. Bukan uang, tidak dijamin bisa ditukar Pi.</p>
   </section>
 
-  <section class="panel" id="panel-checkin">
-    <h2 data-i18n="checkinTitle">Check-in Harian</h2>
-    <p><span data-i18n="streak">Runtutan</span>: <b id="streak">0</b> <span data-i18n="days">hari</span></p>
-    <div class="week" id="week"></div>
-    <button id="checkin" class="big" type="button" data-i18n="checkinBtn">Check-in hari ini (+100 BG)</button>
-    <p id="checkin-result" class="result" role="status"></p>
-  </section>
-
   <section class="panel" id="panel-quest">
-    <h2 data-i18n="questTitle">Quest Contoh</h2>
+    <h2 data-i18n="dailyTasks">Tugas harian</h2>
+    <div class="card">
+      <h3 data-i18n="dailyLogin">Login harian</h3>
+      <p><span data-i18n="streak">Runtutan</span>: <b id="streak">0</b> <span data-i18n="days">hari</span></p>
+      <div class="week" id="week"></div>
+      <button id="checkin" class="big" type="button" data-i18n="checkinBtn">Check-in hari ini (+100 BG)</button>
+      <p id="checkin-result" class="result" role="status"></p>
+    </div>
     <div id="quests"></div>
     <p class="disclaimer" data-i18n="questNote">Quest contoh testnet. Tidak wajib follow akun asli mana pun.</p>
+  </section>
+
+  <section class="panel" id="panel-spin">
+    <h2>Spin Bond Gold</h2>
+    <div class="wheel-wrap">
+      <div class="wheel-pointer">▼</div>
+      <div id="wheel" class="wheel" aria-label="Roda spin testnet">
+        <span style="--a:0deg">50 BG</span><span style="--a:45deg">0.1 USDT</span>
+        <span style="--a:90deg">100 BG</span><span style="--a:135deg">0.5 Test Pi</span>
+        <span style="--a:180deg">25 BG</span><span style="--a:225deg">0.25 USDT</span>
+        <span style="--a:270deg">200 BG</span><span style="--a:315deg">1 Test Pi</span>
+        <i>π</i>
+      </div>
+    </div>
+    <button id="spin" class="big" type="button" data-i18n="spinBtn">Spin gratis hari ini</button>
+    <p id="spin-result" class="result" role="status"></p>
+    <p class="disclaimer" data-i18n="spinNote">USDT dan Test Pi di spin adalah saldo testnet contoh, bukan hadiah asli dan bukan uang.</p>
+  </section>
+
+  <section class="panel" id="panel-tool">
+    <h2 data-i18n="boxTool">Box &amp; Alat Mining</h2>
+    <div class="card box-card">
+      <div class="gift">🎁</div>
+      <div><b data-i18n="firstBox">Box claim pertama</b>
+      <p data-i18n="firstBoxNote">Claim pertama dapat gacha alat mining tap Bronze.</p></div>
+      <button id="claim-box" type="button" data-i18n="claimBox">Claim Box</button>
+    </div>
+    <p id="box-result" class="result" role="status"></p>
+    <div class="card tool-card">
+      <div class="tool-icon">⛏</div>
+      <div><b id="tool-name-2">—</b><small><span data-i18n="tapPower">Kekuatan tap</span> x<b id="tool-power-2">1</b></small></div>
+    </div>
+    <p id="upgrade-note" class="result"></p>
+    <div class="upgrade-row">
+      <button id="upgrade-points" type="button"></button>
+      <button id="upgrade-pi" type="button"></button>
+    </div>
+    <p class="disclaimer" data-i18n="upgradeNote">Upgrade memakai poin simulasi atau Test Pi testnet lokal. Bukan pembayaran asli.</p>
   </section>
 
   <section class="panel" id="panel-profile">
@@ -70,6 +157,9 @@
       <dt data-i18n="username">Username Pi</dt><dd id="profile-username">—</dd>
       <dt>UID Pi</dt><dd id="profile-uid">—</dd>
       <dt data-i18n="points">Poin Bond Gold (simulasi)</dt><dd id="profile-points">0 BG</dd>
+      <dt>USDT testnet</dt><dd id="profile-usdt">0</dd>
+      <dt>Test Pi</dt><dd id="profile-testpi">0</dd>
+      <dt data-i18n="tool">Alat</dt><dd id="profile-tool">—</dd>
       <dt data-i18n="totalDigs">Total galian</dt><dd id="profile-digs">0</dd>
       <dt data-i18n="bestFind">Temuan terbesar</dt><dd id="profile-best">0 BG</dd>
       <dt data-i18n="status">Status</dt><dd>Pi Testnet · <span data-i18n="simulation">simulasi</span></dd>
@@ -86,8 +176,9 @@
 
 <nav class="bottomnav">
   <button type="button" data-panel="panel-dig" class="active">⛏<span data-i18n="navDig">Gali</span></button>
-  <button type="button" data-panel="panel-checkin">📅<span data-i18n="navCheckin">Check-in</span></button>
-  <button type="button" data-panel="panel-quest">🎯<span data-i18n="navQuest">Quest</span></button>
+  <button type="button" data-panel="panel-quest">📋<span data-i18n="dailyTasks">Tugas</span></button>
+  <button type="button" data-panel="panel-spin">🎡<span>Spin</span></button>
+  <button type="button" data-panel="panel-tool">🎁<span data-i18n="navTool">Alat</span></button>
   <button type="button" data-panel="panel-profile">👤<span data-i18n="navProfile">Profil</span></button>
 </nav>
 <script src="app.js"></script>

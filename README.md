@@ -6,9 +6,11 @@ Prototipe aplikasi kedua Pi Next: game **tap-to-earn gali harta karun** bertema 
 
 ## Fitur
 
-- **Gali** — tombol gali besar, temuan poin acak, energi 50 (terisi 1/menit)
+- **Tambang** — tampilan terowongan kristal karya orisinal CSS/SVG, karakter penambang, ketuk layar menambang bijih, HUD energi/poin/USDT testnet/Test Pi, energi 50 (terisi 1/menit)
+- **Tugas harian + login harian** — menambang 10x, check-in, spin, claim box; runtutan 7 hari
+- **Spin** — berisi poin, USDT testnet contoh, dan Test Pi; gratis sekali sehari, berikutnya 50 BG. Bukan hadiah asli/uang
+- **Box & alat mining** — box claim pertama dapat gacha alat tap **Bronze Pickaxe**; upgrade Silver/Gold/Diamond bisa buy pakai poin simulasi atau Test Pi testnet lokal, kekuatan tap naik
 - **Check-in harian** — runtutan 7 hari, hadiah poin naik
-- **Quest contoh** — gali 10x, check-in pertama, temuan besar, follow contoh (testnet, tidak wajib follow akun asli)
 - **Loading awal** — animasi logo sedang menggali harta dengan progress bar sampai penuh, lalu masuk game
 - **Profil** — username + UID Pi setelah login, poin, total galian, temuan terbesar, reset lokal
 - **Pengaturan** — bahasa **ID/EN**, tautan **Lisensi**, **Privacy**, **Terms**
@@ -32,7 +34,7 @@ npm test      # cek file + sintaks JS + disclaimer
 ## Struktur
 
 ```
-public/index.html   UI + panel Gali/Check-in/Quest/Profil
+public/index.html   UI tambang + panel Gali/Tugas/Spin/Alat/Profil
 public/app.js       logika game + login Pi placeholder + ID/EN
 public/styles.css   tema Bond Gold mobile
 public/license.html, privacy.html, terms.html, _headers (CSP)
