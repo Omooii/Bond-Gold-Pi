@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bond Gold — Gali Harta Testnet</title>
+<meta name="description" content="Bond Gold: game tap-to-earn gali harta karun edisi Pi Testnet. Poin hanya simulasi dan hiburan, bukan uang dan tidak dijamin bisa ditukar Pi.">
+<link rel="stylesheet" href="styles.css">
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="coin">π</span><div><strong>Bond Gold</strong><small data-i18n="tagline">Gali harta · Pi Testnet</small></div></div>
+  <div class="top-actions">
+    <button id="lang" class="chip" type="button">EN</button>
+    <button id="login" class="login" type="button" data-i18n="login">Login Pi</button>
+  </div>
+</header>
+<p id="auth-status" class="auth" role="status"></p>
+
+<main>
+  <section class="panel active" id="panel-dig">
+    <div class="balance">
+      <small data-i18n="points">Poin Bond Gold (simulasi)</small>
+      <strong><span id="points">0</span> <em>BG</em></strong>
+      <div class="energy"><span data-i18n="energy">Energi</span> <b id="energy">50/50</b><div class="bar"><i id="energy-bar"></i></div></div>
+    </div>
+    <button id="dig" class="dig" type="button" aria-label="Gali">
+      <svg viewBox="0 0 200 160" aria-hidden="true"><rect x="25" y="70" width="150" height="70" rx="12" fill="#7c4a12"/><path d="M25 82 Q100 20 175 82 L175 95 L25 95 Z" fill="#a86a1c"/><rect x="88" y="78" width="24" height="34" rx="5" fill="#f5c542"/><circle cx="100" cy="92" r="6" fill="#7c4a12"/><circle cx="55" cy="58" r="13" fill="#f5c542"/><circle cx="145" cy="52" r="10" fill="#ffd970"/><circle cx="100" cy="42" r="9" fill="#f5c542"/><text x="55" y="63" text-anchor="middle" font-size="13" fill="#7c4a12">π</text></svg>
+      <span data-i18n="dig">GALI!</span>
+    </button>
+    <p id="dig-result" class="result" role="status"></p>
+    <p class="disclaimer" data-i18n="disclaimer">Poin hanya simulasi dan hiburan. Bukan uang, tidak dijamin bisa ditukar Pi.</p>
+  </section>
+
+  <section class="panel" id="panel-checkin">
+    <h2 data-i18n="checkinTitle">Check-in Harian</h2>
+    <p><span data-i18n="streak">Runtutan</span>: <b id="streak">0</b> <span data-i18n="days">hari</span></p>
+    <div class="week" id="week"></div>
+    <button id="checkin" class="big" type="button" data-i18n="checkinBtn">Check-in hari ini (+100 BG)</button>
+    <p id="checkin-result" class="result" role="status"></p>
+  </section>
+
+  <section class="panel" id="panel-quest">
+    <h2 data-i18n="questTitle">Quest Contoh</h2>
+    <div id="quests"></div>
+    <p class="disclaimer" data-i18n="questNote">Quest contoh testnet. Tidak wajib follow akun asli mana pun.</p>
+  </section>
+
+  <section class="panel" id="panel-profile">
+    <h2 data-i18n="profileTitle">Profil</h2>
+    <dl>
+      <dt data-i18n="points">Poin Bond Gold (simulasi)</dt><dd id="profile-points">0 BG</dd>
+      <dt data-i18n="totalDigs">Total galian</dt><dd id="profile-digs">0</dd>
+      <dt data-i18n="bestFind">Temuan terbesar</dt><dd id="profile-best">0 BG</dd>
+      <dt data-i18n="status">Status</dt><dd>Pi Testnet · <span data-i18n="simulation">simulasi</span></dd>
+    </dl>
+    <button id="reset" class="ghost" type="button" data-i18n="reset">Reset poin lokal</button>
+    <p class="links"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+    <p class="disclaimer" data-i18n="disclaimer">Poin hanya simulasi dan hiburan. Bukan uang, tidak dijamin bisa ditukar Pi.</p>
+  </section>
+</main>
+
+<nav class="bottomnav">
+  <button type="button" data-panel="panel-dig" class="active">⛏<span data-i18n="navDig">Gali</span></button>
+  <button type="button" data-panel="panel-checkin">📅<span data-i18n="navCheckin">Check-in</span></button>
+  <button type="button" data-panel="panel-quest">🎯<span data-i18n="navQuest">Quest</span></button>
+  <button type="button" data-panel="panel-profile">👤<span data-i18n="navProfile">Profil</span></button>
+</nav>
+<script src="app.js"></script>
+</body>
+</html>

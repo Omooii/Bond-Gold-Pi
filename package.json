@@ -1,0 +1,1 @@
+{"description":"Bond Gold — Pi Testnet tap-to-earn treasure digging prototype. Points are simulation/entertainment only, not money and not guaranteed convertible to Pi.","name":"bond-gold-pi","private":true,"scripts":{"dev":"python3 -m http.server 3001 --directory public","test":"node tests/check.mjs"},"type":"module","version":"0.1.0"}

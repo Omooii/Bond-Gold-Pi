@@ -1,0 +1,23 @@
+import { existsSync, readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+
+const root = new URL("..", import.meta.url).pathname;
+const required = [
+  "public/index.html", "public/app.js", "public/styles.css",
+  "public/privacy.html", "public/terms.html", "public/_headers", "README.md",
+];
+let failed = 0;
+for (const f of required) {
+  if (!existsSync(root + f)) { console.error("MISSING", f); failed++; }
+}
+execFileSync("node", ["--check", root + "public/app.js"]);
+const html = readFileSync(root + "public/index.html", "utf8");
+const js = readFileSync(root + "public/app.js", "utf8");
+for (const needle of ["tidak dijamin bisa ditukar Pi", "sdk.minepi.com", "panel-dig", "panel-checkin", "panel-quest"]) {
+  if (!html.includes(needle) && !js.includes(needle)) { console.error("MISSING TEXT", needle); failed++; }
+}
+if (/private.?key|seed phrase.*=|api[_-]?key\s*=\s*["'][^"']+/i.test(js)) {
+  console.error("SECRET-LIKE CONTENT"); failed++;
+}
+if (failed) process.exit(1);
+console.log("Bond Gold checks OK:", required.length, "files, JS syntax valid, disclaimer present.");

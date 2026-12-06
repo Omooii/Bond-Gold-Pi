@@ -1,0 +1,4 @@
+node_modules/
+.pi-onboard.json
+PLAN.md
+*.log
