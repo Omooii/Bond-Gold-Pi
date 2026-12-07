@@ -287,3 +287,12 @@ main{flex:1;min-height:0;overflow-y:auto;padding:0}
 .energy-refill{position:absolute;top:62px;left:72px;right:10px;z-index:3;text-align:center;font-size:11px;font-weight:800;color:#ffe89a;background:#120a24b8;border-radius:999px;padding:3px 8px;pointer-events:none}
 .miner-upper{animation:none}
 .mine .hud{top:8px}
+
+/* Energy reload choices on the mine screen: Buy local Test Pi anytime or
+   free claim after 6h cooldown, countdown always visible. Static, light. */
+.energy-reload{position:absolute;top:88px;left:72px;right:10px;z-index:6;background:#120a24d9;border:1px solid #f5c54266;border-radius:14px;padding:6px 8px;text-align:center}
+.energy-reload span{display:block;font-size:11px;font-weight:800;color:#ffe89a;line-height:1.25}
+.energy-reload-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+.energy-reload-row button{background:#f5c542;color:#3a2600;font-weight:900;border-radius:999px;padding:7px 4px;font-size:12px}
+.energy-reload-row button:last-child{background:#7c3aed;color:#fff}
+.energy-reload-row button:disabled{opacity:.45}

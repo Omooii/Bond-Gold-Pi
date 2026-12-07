@@ -44,7 +44,11 @@ const STRINGS = {
     pixelPack: "Paket Pixel", pixelPackNote: "Energi penuh + Pixel Pickaxe boost +1 tap selama 6 jam. Buy pakai Test Pi testnet lokal, atau claim gratis setelah cooldown 6 jam.",
     pixelBuy: (x) => `Buy Paket Pixel (${x} Test Pi)`, pixelClaim: "Claim gratis (cooldown 6 jam)",
     pixelWait: (x) => `Claim gratis lagi dalam ${x} (cooldown 6 jam), atau buy pakai Test Pi.`,
-    pixelActive: (x) => `Pixel Pickaxe aktif +1 tap, sisa ${x}.`, pixelGot: "Paket Pixel aktif: energi penuh + Pixel Pickaxe +1 tap 6 jam (testnet contoh).",
+    pixelActive: (x) => `Pixel Pickaxe aktif +1 tap, sisa ${x}.`,
+    energyReload: "Reload energi penuh", energyBuy: (x) => `Buy ${x} Test Pi`, energyClaim: "Klaim gratis",
+    energyClaimReady: "Klaim gratis energi penuh siap (cooldown 6 jam setelah klaim).",
+    energyClaimWait: (x) => `Klaim gratis lagi dalam ${x} (cooldown 6 jam) — atau Buy pakai Test Pi lokal.`,
+    pixelGot: "Paket Pixel aktif: energi penuh + Pixel Pickaxe +1 tap 6 jam (testnet contoh).",
     spinNote: "Spin cooldown 24 jam. USDT dan Test Pi di spin adalah saldo testnet contoh, bukan hadiah asli dan bukan uang.",
     firstBox: "Box claim pertama", firstBoxNote: "Claim pertama dapat gacha alat mining tap Bronze.",
     claimBox: "Claim Box", boxDone: "Box sudah diclaim", tapPower: "Kekuatan tap",
@@ -107,7 +111,11 @@ const STRINGS = {
     pixelPack: "Pixel Pack", pixelPackNote: "Full energy + Pixel Pickaxe +1 tap boost for 6 hours. Buy with local Test Pi testnet, or claim free after the 6h cooldown.",
     pixelBuy: (x) => `Buy Pixel Pack (${x} Test Pi)`, pixelClaim: "Claim free (6h cooldown)",
     pixelWait: (x) => `Free claim again in ${x} (6h cooldown), or buy with Test Pi.`,
-    pixelActive: (x) => `Pixel Pickaxe active +1 tap, ${x} left.`, pixelGot: "Pixel Pack active: full energy + Pixel Pickaxe +1 tap for 6 hours (sample testnet).",
+    pixelActive: (x) => `Pixel Pickaxe active +1 tap, ${x} left.`,
+    energyReload: "Reload full energy", energyBuy: (x) => `Buy ${x} Test Pi`, energyClaim: "Claim free",
+    energyClaimReady: "Free full-energy claim ready (6h cooldown after claiming).",
+    energyClaimWait: (x) => `Free claim again in ${x} (6h cooldown) — or Buy with local Test Pi.`,
+    pixelGot: "Pixel Pack active: full energy + Pixel Pickaxe +1 tap for 6 hours (sample testnet).",
     spinNote: "Spin has a 24h cooldown. USDT and Test Pi on the wheel are sample testnet balances, not real prizes or money.",
     firstBox: "First claim box", firstBoxNote: "First claim grants a Bronze tap mining tool gacha.",
     claimBox: "Claim Box", boxDone: "Box already claimed", tapPower: "Tap power",
@@ -200,7 +208,7 @@ const tapPower = () => TOOL_POWER[state.toolLevel] + (pixelActive() ? 1 : 0);
 function fmtWait(ms) {
   const s = Math.ceil(ms / 1000);
   const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
-  return h > 0 ? `${h}j ${m}m` : m > 0 ? `${m}m ${sec}d` : `${sec}d`;
+  return h > 0 ? `${h}j ${m}m ${sec}d` : m > 0 ? `${m}m ${sec}d` : `${sec}d`;
 }
 const UPGRADE_POINTS = [0, 0, 500, 1500, 4000];
 const UPGRADE_PI = [0, 0, 1, 3, 8];
@@ -228,6 +236,10 @@ function renderCooldowns() {
   if (status) status.textContent = pixelActive()
     ? t().pixelActive(fmtWait(state.pixelBoostUntil - Date.now()))
     : pw > 0 ? t().pixelWait(fmtWait(pw)) : t().pixelClaim;
+  const eBuy = $("#energy-buy"), eClaim = $("#energy-claim"), eStatus = $("#energy-reload-status");
+  if (eBuy) { eBuy.textContent = t().energyBuy(PIXEL_PRICE_PI); eBuy.disabled = state.testPi < PIXEL_PRICE_PI; }
+  if (eClaim) { eClaim.textContent = pw > 0 ? `${t().energyClaim} ${fmtWait(pw)}` : t().energyClaim; eClaim.disabled = pw > 0; }
+  if (eStatus) eStatus.textContent = `${t().energyReload}: ${pw > 0 ? t().energyClaimWait(fmtWait(pw)) : t().energyClaimReady}`;
   const tp = $("#tool-power"), tp2 = $("#tool-power-2");
   if (tp) tp.textContent = tapPower();
   if (tp2) tp2.textContent = tapPower();
@@ -507,23 +519,31 @@ $("#spin").addEventListener("click", () => {
 
 // Pixel Pack: full energy + Pixel Pickaxe +1 tap for 6h. Buy with local
 // Test Pi testnet anytime, or claim free after the 6h cooldown.
-function grantPixelPack() {
+function grantPixelPack(source) {
   state.energy = MAX_ENERGY;
   state.energyAt = Date.now();
-  state.pixelLastClaimAt = Date.now();
+  // Only the free claim starts the 6-hour cooldown; Buy stays available
+  // anytime with local Test Pi and never locks the player out.
+  if (source === "claim") state.pixelLastClaimAt = Date.now();
   state.pixelBoostUntil = Date.now() + PIXEL_COOLDOWN_MS;
   $("#pixel-result").textContent = t().pixelGot;
+  const digResult = $("#dig-result");
+  if (digResult) digResult.textContent = t().pixelGot;
   save(); render();
 }
-$("#pixel-buy").addEventListener("click", () => {
-  if (state.testPi < PIXEL_PRICE_PI) { $("#pixel-result").textContent = t().notEnough; return; }
+function buyPixelPack() {
+  if (state.testPi < PIXEL_PRICE_PI) { $("#pixel-result").textContent = t().notEnough; const d = $("#dig-result"); if (d) d.textContent = t().notEnough; return; }
   state.testPi -= PIXEL_PRICE_PI;
-  grantPixelPack();
-});
-$("#pixel-claim").addEventListener("click", () => {
+  grantPixelPack("buy");
+}
+function claimPixelPack() {
   if (pixelWaitMs() > 0) { $("#pixel-result").textContent = t().pixelWait(fmtWait(pixelWaitMs())); renderCooldowns(); return; }
-  grantPixelPack();
-});
+  grantPixelPack("claim");
+}
+$("#pixel-buy").addEventListener("click", buyPixelPack);
+$("#pixel-claim").addEventListener("click", claimPixelPack);
+$("#energy-buy").addEventListener("click", buyPixelPack);
+$("#energy-claim").addEventListener("click", claimPixelPack);
 setInterval(renderCooldowns, 1000);
 
 $("#lang").addEventListener("click", () => {
