@@ -6,16 +6,17 @@ Prototipe aplikasi kedua Pi Next: game **tap-to-earn gali harta karun** bertema 
 
 ## Fitur
 
-- **Tambang** — tampilan terowongan kristal karya orisinal CSS/SVG, karakter penambang, ketuk layar menambang bijih, HUD energi/poin/USDT testnet/Test Pi, energi 50 (terisi 1/menit)
+- **Tambang** — tampilan terowongan kristal **pseudo-3D berlapis** karya orisinal CSS/SVG (perspektif, kedalaman, bayangan, cahaya lentera, kristal berkilau, parallax halus), karakter penambang detail, ketuk layar menambang bijih, HUD energi/poin/USDT testnet/Test Pi, energi 50 (terisi 1/menit)
 - **Tugas harian + login harian** — menambang 10x, check-in, spin, claim box; runtutan 7 hari
-- **Spin** — berisi poin, USDT testnet contoh, dan Test Pi; gratis sekali sehari, berikutnya 50 BG. Bukan hadiah asli/uang
+- **Spin** — berisi poin, USDT testnet contoh, dan Test Pi; **cooldown 24 jam** setelah spin. Bukan hadiah asli/uang
+- **Paket Pixel** — energi penuh + Pixel Pickaxe boost +1 tap 6 jam; buy pakai 0,5 Test Pi testnet lokal atau claim gratis setelah **cooldown 6 jam**
 - **Box & alat mining** — box claim pertama dapat gacha alat tap **Bronze Pickaxe**; upgrade Silver/Gold/Diamond bisa buy pakai poin simulasi atau Test Pi testnet lokal, kekuatan tap naik
 - **Check-in harian** — runtutan 7 hari, hadiah poin naik
 - **Loading awal** — animasi logo sedang menggali harta dengan progress bar sampai penuh, lalu masuk game
 - **Profil** — username + UID Pi setelah login, poin, total galian, temuan terbesar, reset lokal
 - **Pengaturan** — bahasa **ID/EN**, tautan **Lisensi**, **Privacy**, **Terms**
 - **Login Pi** — Pi SDK pola AgentPay Wallet di Pi Browser (`sandbox: true` hanya di localhost/Pi Sandbox; mati di frontend terdeploy). Username tampil di Profil. Belum ada verifikasi token server-side.
-- UI mobile kompak, menu bawah menonjol, tanpa scroll panjang
+- UI mobile kompak, layar tambang lebar penuh, menu Spin/Misi/Alat/Profil di pinggir layar, tanpa scroll panjang
 - State permainan lokal di `localStorage` browser
 
 ## Jalan lokal

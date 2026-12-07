@@ -96,3 +96,41 @@ transform:rotate(var(--a)) translateY(calc(min(300px,82vw)/-2 + 52px))}
 .bottomnav{grid-template-columns:repeat(5,1fr)}
 .bottomnav button{font-size:17px}.bottomnav button span{font-size:11px}
 @media (prefers-reduced-motion:reduce){.wheel{transition:none}.mine.hit .pow,.mine.hit .miner-pick,.mine.hit .ore{animation:none}}
+
+/* Full-width mine + side menu rail */
+body{padding-bottom:16px}
+main{padding:8px 0}
+.panel{padding:0 16px}
+#panel-dig{padding:0}
+.mine{border:0;border-radius:0;width:100vw}
+.mine svg{width:100vw;height:min(66dvh,560px);max-height:none}
+.mine .hud{position:absolute;top:8px;left:8px;right:64px;z-index:3}
+.mine .energybar{position:absolute;top:52px;left:10px;right:66px;z-index:3;margin:0}
+#panel-dig .result,#panel-dig .disclaimer{padding:0 16px}
+.side-menu{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:6px;background:#241547e6;border:1px solid #f5c54266;border-radius:20px;padding:8px 5px}
+.side-menu button{background:transparent;color:#d8c690;border-radius:14px;padding:8px 3px;font-size:19px;width:52px}
+.side-menu button span{display:block;font-size:10px;font-weight:800;line-height:1.15}
+.side-menu button.active{background:#f5c542;color:#3a2600}
+.pixel-card{display:flex;align-items:center;gap:12px}
+.pixel-card div:nth-child(2){flex:1}
+.pixel-card p{margin:3px 0;color:#d8c690}
+.pixel-card small{color:#ffd970;font-weight:700}
+
+/* Pseudo-3D depth: parallax layers, lantern light, crystal sparkle */
+.mine{--px:0;--py:0;perspective:700px}
+.mine .p-back{transform:translate(calc(var(--px)*-3px),calc(var(--py)*-2px));transition:transform .25s ease-out}
+.mine .p-mid{transform:translate(calc(var(--px)*-6px),calc(var(--py)*-3px));transition:transform .25s ease-out}
+.mine .p-front{transform:translate(calc(var(--px)*-10px),calc(var(--py)*-5px));transition:transform .25s ease-out}
+.lamp-halo{animation:lampflicker 1.6s ease-in-out infinite alternate}
+.flame{transform-origin:center;transform-box:fill-box;animation:flameflicker .5s ease-in-out infinite alternate}
+@keyframes lampflicker{from{opacity:.55}to{opacity:1}}
+@keyframes flameflicker{from{transform:scale(.88) rotate(-3deg)}to{transform:scale(1.12) rotate(3deg)}}
+.beam{animation:beamglow 2.2s ease-in-out infinite alternate}
+@keyframes beamglow{from{opacity:.08}to{opacity:.2}}
+.sparkles path{transform-origin:center;transform-box:fill-box;animation:sparkle2 1.4s ease-in-out infinite alternate}
+.sparkles .dly1{animation-delay:.45s}.sparkles .dly2{animation-delay:.9s}
+@keyframes sparkle2{from{opacity:.25;transform:scale(.6) rotate(0deg)}to{opacity:1;transform:scale(1.25) rotate(35deg)}}
+.dust{animation:dustfloat 3.4s ease-in-out infinite alternate}
+.dust.dly1{animation-delay:.8s}.dust.dly2{animation-delay:1.6s}.dust.dly3{animation-delay:2.3s}
+@keyframes dustfloat{from{transform:translateY(4px);opacity:.35}to{transform:translateY(-7px);opacity:.95}}
+@media (prefers-reduced-motion:reduce){.lamp-halo,.flame,.beam,.sparkles path,.dust{animation:none}.mine .p-back,.mine .p-mid,.mine .p-front{transform:none;transition:none}}

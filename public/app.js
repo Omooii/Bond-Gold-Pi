@@ -32,8 +32,13 @@ const STRINGS = {
     day: "Hari",
     tapMine: "Ketuk layar untuk menambang bijih!", tool: "Alat", dailyTasks: "Tugas harian",
     dailyLogin: "Login harian", boxTool: "Box & Alat", navTool: "Alat",
-    spinBtn: "Spin gratis hari ini", spinCost: "Spin lagi (50 BG)",
-    spinNote: "USDT dan Test Pi di spin adalah saldo testnet contoh, bukan hadiah asli dan bukan uang.",
+    spinBtn: "Spin gratis (cooldown 24 jam)", spinCost: "Spin lagi (50 BG)", navMission: "Misi",
+    spinCooldown: (x) => `Cooldown spin 24 jam: tunggu ${x} lagi.`, spinReady: "Spin siap. Cooldown berikutnya 24 jam setelah spin.",
+    pixelPack: "Paket Pixel", pixelPackNote: "Energi penuh + Pixel Pickaxe boost +1 tap selama 6 jam. Buy pakai Test Pi testnet lokal, atau claim gratis setelah cooldown 6 jam.",
+    pixelBuy: (x) => `Buy Paket Pixel (${x} Test Pi)`, pixelClaim: "Claim gratis (cooldown 6 jam)",
+    pixelWait: (x) => `Claim gratis lagi dalam ${x} (cooldown 6 jam), atau buy pakai Test Pi.`,
+    pixelActive: (x) => `Pixel Pickaxe aktif +1 tap, sisa ${x}.`, pixelGot: "Paket Pixel aktif: energi penuh + Pixel Pickaxe +1 tap 6 jam (testnet contoh).",
+    spinNote: "Spin cooldown 24 jam. USDT dan Test Pi di spin adalah saldo testnet contoh, bukan hadiah asli dan bukan uang.",
     firstBox: "Box claim pertama", firstBoxNote: "Claim pertama dapat gacha alat mining tap Bronze.",
     claimBox: "Claim Box", boxDone: "Box sudah diclaim", tapPower: "Kekuatan tap",
     upgradeNote: "Upgrade memakai poin simulasi atau Test Pi testnet lokal. Bukan pembayaran asli.",
@@ -77,8 +82,13 @@ const STRINGS = {
     day: "Day",
     tapMine: "Tap the screen to mine ore!", tool: "Tool", dailyTasks: "Daily tasks",
     dailyLogin: "Daily login", boxTool: "Box & Tool", navTool: "Tool",
-    spinBtn: "Free spin today", spinCost: "Spin again (50 BG)",
-    spinNote: "USDT and Test Pi on the wheel are sample testnet balances, not real prizes or money.",
+    spinBtn: "Free spin (24h cooldown)", spinCost: "Spin again (50 BG)", navMission: "Missions",
+    spinCooldown: (x) => `Spin 24h cooldown: wait ${x} more.`, spinReady: "Spin ready. Next cooldown is 24 hours after spinning.",
+    pixelPack: "Pixel Pack", pixelPackNote: "Full energy + Pixel Pickaxe +1 tap boost for 6 hours. Buy with local Test Pi testnet, or claim free after the 6h cooldown.",
+    pixelBuy: (x) => `Buy Pixel Pack (${x} Test Pi)`, pixelClaim: "Claim free (6h cooldown)",
+    pixelWait: (x) => `Free claim again in ${x} (6h cooldown), or buy with Test Pi.`,
+    pixelActive: (x) => `Pixel Pickaxe active +1 tap, ${x} left.`, pixelGot: "Pixel Pack active: full energy + Pixel Pickaxe +1 tap for 6 hours (sample testnet).",
+    spinNote: "Spin has a 24h cooldown. USDT and Test Pi on the wheel are sample testnet balances, not real prizes or money.",
     firstBox: "First claim box", firstBoxNote: "First claim grants a Bronze tap mining tool gacha.",
     claimBox: "Claim Box", boxDone: "Box already claimed", tapPower: "Tap power",
     upgradeNote: "Upgrades use simulation points or local Test Pi testnet. Not a real payment.",
@@ -107,7 +117,7 @@ function load() {
   } catch { return {}; }
 }
 const state = Object.assign(
-  { points: 0, usdt: 0, testPi: 5, toolLevel: 0, boxClaimed: false, lastSpin: "", daily: { date: "", digs: 0, spun: false, tasksDone: [] }, energy: MAX_ENERGY, digs: 0, best: 0, streak: 0, lastCheckin: "", questsDone: [], lang: "id", energyAt: Date.now(), username: "", uid: "" },
+  { points: 0, usdt: 0, testPi: 5, toolLevel: 0, boxClaimed: false, lastSpin: "", lastSpinAt: 0, pixelLastClaimAt: 0, pixelBoostUntil: 0, daily: { date: "", digs: 0, spun: false, tasksDone: [] }, energy: MAX_ENERGY, digs: 0, best: 0, streak: 0, lastCheckin: "", questsDone: [], lang: "id", energyAt: Date.now(), username: "", uid: "" },
   load()
 );
 // Energy refills 1 per minute.
@@ -123,6 +133,23 @@ if (!state.daily || state.daily.date !== today()) {
   state.daily = { date: today(), digs: 0, spun: false, tasksDone: [] };
 }
 const TOOL_POWER = [1, 2, 3, 5, 8];
+const SPIN_COOLDOWN_MS = 24 * 60 * 60 * 1000;
+const PIXEL_COOLDOWN_MS = 6 * 60 * 60 * 1000;
+const PIXEL_PRICE_PI = 0.5;
+// Migrate old daily-spin state to the 24h cooldown timestamp.
+if (!state.lastSpinAt && state.lastSpin) {
+  const parsed = new Date(`${state.lastSpin}T00:00:00`).getTime();
+  if (Number.isFinite(parsed)) state.lastSpinAt = parsed;
+}
+const spinWaitMs = () => Math.max(0, (state.lastSpinAt || 0) + SPIN_COOLDOWN_MS - Date.now());
+const pixelWaitMs = () => Math.max(0, (state.pixelLastClaimAt || 0) + PIXEL_COOLDOWN_MS - Date.now());
+const pixelActive = () => (state.pixelBoostUntil || 0) > Date.now();
+const tapPower = () => TOOL_POWER[state.toolLevel] + (pixelActive() ? 1 : 0);
+function fmtWait(ms) {
+  const s = Math.ceil(ms / 1000);
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+  return h > 0 ? `${h}j ${m}m` : m > 0 ? `${m}m ${sec}d` : `${sec}d`;
+}
 const UPGRADE_POINTS = [0, 0, 500, 1500, 4000];
 const UPGRADE_PI = [0, 0, 1, 3, 8];
 const fmt = (n) => Number(n || 0).toLocaleString(undefined, { maximumFractionDigits: 2 });
@@ -133,6 +160,25 @@ function questReady(i) {
   if (i === 1) return state.lastCheckin === today();
   if (i === 2) return state.daily.spun;
   return state.boxClaimed;
+}
+
+function renderCooldowns() {
+  const wait = spinWaitMs();
+  const spinBtn = $("#spin");
+  if (spinBtn && !spinning) spinBtn.disabled = wait > 0;
+  if (spinBtn) spinBtn.textContent = t().spinBtn;
+  const sc = $("#spin-cooldown");
+  if (sc) sc.textContent = wait > 0 ? t().spinCooldown(fmtWait(wait)) : t().spinReady;
+  const pw = pixelWaitMs();
+  const buy = $("#pixel-buy"), claim = $("#pixel-claim"), status = $("#pixel-status");
+  if (buy) { buy.textContent = t().pixelBuy(PIXEL_PRICE_PI); buy.disabled = state.testPi < PIXEL_PRICE_PI; }
+  if (claim) { claim.textContent = t().pixelClaim; claim.disabled = pw > 0; }
+  if (status) status.textContent = pixelActive()
+    ? t().pixelActive(fmtWait(state.pixelBoostUntil - Date.now()))
+    : pw > 0 ? t().pixelWait(fmtWait(pw)) : t().pixelClaim;
+  const tp = $("#tool-power"), tp2 = $("#tool-power-2");
+  if (tp) tp.textContent = tapPower();
+  if (tp2) tp2.textContent = tapPower();
 }
 
 function render() {
@@ -152,8 +198,8 @@ function render() {
   const toolName = t().tools[state.toolLevel] || t().tools[0];
   $("#tool-name").textContent = toolName;
   $("#tool-name-2").textContent = toolName;
-  $("#tool-power").textContent = TOOL_POWER[state.toolLevel];
-  $("#tool-power-2").textContent = TOOL_POWER[state.toolLevel];
+  $("#tool-power").textContent = tapPower();
+  $("#tool-power-2").textContent = tapPower();
   $("#profile-usdt").textContent = `${fmt(state.usdt)} USDT testnet`;
   $("#profile-testpi").textContent = `${fmt(state.testPi)} Test Pi`;
   $("#profile-tool").textContent = toolName;
@@ -176,7 +222,7 @@ function render() {
     upP.textContent = `${UPGRADE_POINTS[next].toLocaleString()} BG`;
     upPi.textContent = `${UPGRADE_PI[next]} Test Pi`;
   }
-  $("#spin").textContent = state.lastSpin === today() ? t().spinCost : t().spinBtn;
+  renderCooldowns();
   $("#energy").textContent = `${state.energy}/${MAX_ENERGY}`;
   $("#energy-bar").style.width = `${(state.energy / MAX_ENERGY) * 100}%`;
   $("#streak").textContent = state.streak;
@@ -202,6 +248,15 @@ function render() {
   );
 }
 
+// Subtle pseudo-3D parallax following the pointer/finger.
+$("#dig").addEventListener("pointermove", (event) => {
+  const r = event.currentTarget.getBoundingClientRect();
+  const x = ((event.clientX - r.left) / r.width - 0.5) * 2;
+  const y = ((event.clientY - r.top) / r.height - 0.5) * 2;
+  event.currentTarget.style.setProperty("--px", x.toFixed(3));
+  event.currentTarget.style.setProperty("--py", y.toFixed(3));
+}, { passive: true });
+
 // Digging: random simulated find, energy cost 1.
 $("#dig").addEventListener("click", () => {
   if (state.energy <= 0) { $("#dig-result").textContent = t().noEnergy; return; }
@@ -213,7 +268,7 @@ $("#dig").addEventListener("click", () => {
   const found = roll < 0.6 ? 1 + Math.floor(Math.random() * 5)
     : roll < 0.9 ? 6 + Math.floor(Math.random() * 15)
     : 21 + Math.floor(Math.random() * 30);
-  const total = found * TOOL_POWER[state.toolLevel];
+  const total = found * tapPower();
   state.points += total;
   state.best = Math.max(state.best, total);
   $("#dig-result").textContent = t().found(total);
@@ -234,7 +289,7 @@ $("#checkin").addEventListener("click", () => {
 });
 
 $("#reset").addEventListener("click", () => {
-  Object.assign(state, { points: 0, usdt: 0, testPi: 5, toolLevel: 0, boxClaimed: false, lastSpin: "", daily: { date: today(), digs: 0, spun: false, tasksDone: [] }, energy: MAX_ENERGY, digs: 0, best: 0, streak: 0, lastCheckin: "", questsDone: [] });
+  Object.assign(state, { points: 0, usdt: 0, testPi: 5, toolLevel: 0, boxClaimed: false, lastSpin: "", lastSpinAt: 0, pixelLastClaimAt: 0, pixelBoostUntil: 0, daily: { date: today(), digs: 0, spun: false, tasksDone: [] }, energy: MAX_ENERGY, digs: 0, best: 0, streak: 0, lastCheckin: "", questsDone: [] });
   save(); render();
 });
 
@@ -264,7 +319,7 @@ function upgrade(usePi) {
 $("#upgrade-points").addEventListener("click", () => upgrade(false));
 $("#upgrade-pi").addEventListener("click", () => upgrade(true));
 
-// Spin: points / sample USDT testnet / Test Pi. Free once daily, then 50 BG.
+// Spin: points / sample USDT testnet / Test Pi. One spin, then 24h cooldown.
 const PRIZES = [
   { label: "50 BG", apply: () => { state.points += 50; } },
   { label: "0.1 USDT testnet", apply: () => { state.usdt += 0.1; } },
@@ -278,9 +333,7 @@ const PRIZES = [
 let wheelDeg = 0, spinning = false;
 $("#spin").addEventListener("click", () => {
   if (spinning) return;
-  const free = state.lastSpin !== today();
-  if (!free && state.points < 50) { $("#spin-result").textContent = t().notEnough; return; }
-  if (!free) state.points -= 50;
+  if (spinWaitMs() > 0) { $("#spin-result").textContent = t().spinCooldown(fmtWait(spinWaitMs())); renderCooldowns(); return; }
   spinning = true;
   $("#spin").disabled = true;
   const idx = Math.floor(Math.random() * PRIZES.length);
@@ -289,6 +342,7 @@ $("#spin").addEventListener("click", () => {
   setTimeout(() => {
     PRIZES[idx].apply();
     state.lastSpin = today();
+    state.lastSpinAt = Date.now();
     state.daily.spun = true;
     spinning = false;
     $("#spin").disabled = false;
@@ -296,6 +350,27 @@ $("#spin").addEventListener("click", () => {
     save(); render();
   }, 2600);
 });
+
+// Pixel Pack: full energy + Pixel Pickaxe +1 tap for 6h. Buy with local
+// Test Pi testnet anytime, or claim free after the 6h cooldown.
+function grantPixelPack() {
+  state.energy = MAX_ENERGY;
+  state.energyAt = Date.now();
+  state.pixelLastClaimAt = Date.now();
+  state.pixelBoostUntil = Date.now() + PIXEL_COOLDOWN_MS;
+  $("#pixel-result").textContent = t().pixelGot;
+  save(); render();
+}
+$("#pixel-buy").addEventListener("click", () => {
+  if (state.testPi < PIXEL_PRICE_PI) { $("#pixel-result").textContent = t().notEnough; return; }
+  state.testPi -= PIXEL_PRICE_PI;
+  grantPixelPack();
+});
+$("#pixel-claim").addEventListener("click", () => {
+  if (pixelWaitMs() > 0) { $("#pixel-result").textContent = t().pixelWait(fmtWait(pixelWaitMs())); renderCooldowns(); return; }
+  grantPixelPack();
+});
+setInterval(renderCooldowns, 1000);
 
 $("#lang").addEventListener("click", () => {
   state.lang = state.lang === "id" ? "en" : "id";
@@ -307,10 +382,10 @@ $("#language-select").addEventListener("change", (event) => {
 });
 
 function gotoPanel(id) {
-  document.querySelectorAll(".bottomnav button").forEach((b) => b.classList.toggle("active", b.dataset.panel === id));
+  document.querySelectorAll(".side-menu button").forEach((b) => b.classList.toggle("active", b.dataset.panel === id));
   document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === id));
 }
-document.querySelectorAll(".bottomnav button").forEach((btn) =>
+document.querySelectorAll(".side-menu button").forEach((btn) =>
   btn.addEventListener("click", () => gotoPanel(btn.dataset.panel))
 );
 document.querySelectorAll("[data-goto]").forEach((btn) =>

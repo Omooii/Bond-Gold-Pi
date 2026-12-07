@@ -37,6 +37,7 @@
 
 <main>
   <section class="panel active" id="panel-dig">
+    <button id="dig" class="mine" type="button" aria-label="Ketuk layar untuk menambang bijih">
     <div class="hud" aria-label="Saldo testnet">
       <span>⛏ <b id="energy">50/50</b></span>
       <span>◆ <b id="points">0</b> BG</span>
@@ -44,59 +45,125 @@
       <span>π <b id="testpi">0</b> Test Pi</span>
     </div>
     <div class="energybar"><i id="energy-bar"></i></div>
-    <button id="dig" class="mine" type="button" aria-label="Ketuk layar untuk menambang bijih">
-      <svg viewBox="0 0 360 300" aria-hidden="true">
+      <!-- pseudo-3D layered mine: original SVG art -->
+      <svg viewBox="0 0 360 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
-          <radialGradient id="glow" cx="50%" cy="45%"><stop offset="0" stop-color="#6d4a9e"/><stop offset=".55" stop-color="#2b1b4d"/><stop offset="1" stop-color="#120a24"/></radialGradient>
-          <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5d3410"/><stop offset=".5" stop-color="#a86a1c"/><stop offset="1" stop-color="#4a2708"/></linearGradient>
-          <linearGradient id="crystal" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#c084fc"/><stop offset="1" stop-color="#67e8f9"/></linearGradient>
+          <radialGradient id="glow" cx="50%" cy="42%"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".45" stop-color="#3b2566"/><stop offset="1" stop-color="#0d071c"/></radialGradient>
+          <radialGradient id="vanish" cx="50%" cy="50%"><stop offset="0" stop-color="#fde68a" stop-opacity=".85"/><stop offset=".5" stop-color="#f59e0b" stop-opacity=".28"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
+          <radialGradient id="lampGlow" cx="50%" cy="50%"><stop offset="0" stop-color="#fff7cc"/><stop offset=".35" stop-color="#fbbf24" stop-opacity=".75"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
+          <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3d2006"/><stop offset=".35" stop-color="#a86a1c"/><stop offset=".55" stop-color="#d99a3d"/><stop offset="1" stop-color="#2e1704"/></linearGradient>
+          <linearGradient id="wallL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#120a24"/><stop offset="1" stop-color="#4a2f7d"/></linearGradient>
+          <linearGradient id="wallR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#120a24"/><stop offset="1" stop-color="#4a2f7d"/></linearGradient>
+          <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241547"/><stop offset="1" stop-color="#5d3a12"/></linearGradient>
+          <linearGradient id="crystal" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#6d28d9"/><stop offset=".45" stop-color="#c084fc"/><stop offset=".75" stop-color="#e9d5ff"/><stop offset="1" stop-color="#67e8f9"/></linearGradient>
+          <linearGradient id="crystalDark" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4c1d95"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+          <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#64748b"/><stop offset="1" stop-color="#1e293b"/></linearGradient>
+          <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>
+          <filter id="soft2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.6"/></filter>
         </defs>
         <rect width="360" height="300" fill="url(#glow)"/>
-        <path d="M0 52 Q70 8 145 34 T360 30 V0 H0Z" fill="#1d1236"/>
-        <g fill="url(#crystal)" opacity=".95">
-          <path d="M28 58 L42 18 L54 58 L42 70Z"/><path d="M58 62 L78 28 L88 64 L70 74Z" opacity=".75"/>
-          <path d="M292 62 L312 20 L326 62 L308 74Z"/><path d="M322 66 L340 36 L350 68 L334 78Z" opacity=".8"/>
-          <path d="M18 252 L34 218 L46 254 L30 264Z" fill="#34d399"/><path d="M316 258 L334 222 L348 260 L330 270Z" fill="#f59e0b"/>
+        <g class="p-back">
+          <ellipse cx="180" cy="150" rx="86" ry="74" fill="url(#vanish)"/>
+          <path d="M118 238 L146 104 Q180 84 214 104 L242 238 L222 238 L200 124 Q180 112 160 124 L138 238Z" fill="#1d1236"/>
+          <path d="M96 262 L132 88 Q180 62 228 88 L264 262 L238 262 L208 108 Q180 92 152 108 L122 262Z" fill="#241547" opacity=".92"/>
+          <g fill="url(#crystalDark)" opacity=".8">
+            <path d="M132 96 L142 66 L150 98 L140 106Z"/><path d="M214 98 L226 70 L232 100 L222 108Z"/>
+            <path d="M150 78 L158 56 L164 80 L156 86Z" opacity=".7"/><path d="M196 80 L205 58 L210 82 L202 88Z" opacity=".7"/>
+          </g>
+          <circle class="dust" cx="150" cy="140" r="2.4" fill="#fde68a"/><circle class="dust dly1" cx="205" cy="120" r="2" fill="#e9d5ff"/>
+          <circle class="dust dly2" cx="180" cy="170" r="1.8" fill="#fde68a"/><circle class="dust dly3" cx="128" cy="180" r="1.6" fill="#bae6fd"/>
         </g>
-        <path d="M72 282 L132 92 H228 L292 282 H246 L205 132 H155 L116 282Z" fill="#0d071c"/>
-        <path d="M92 282 L148 116 M268 282 L212 116" stroke="#3b2a63" stroke-width="5"/>
-        <g stroke="url(#wood)" stroke-width="17" stroke-linecap="round">
-          <path d="M58 282 V82"/><path d="M302 282 V82"/><path d="M42 82 H318"/>
-          <path d="M58 150 L116 104 M302 150 L244 104 M58 224 L112 184 M302 224 L248 184" stroke-width="11"/>
+        <g class="p-mid">
+          <path d="M0 0 H118 L148 108 L122 300 H0Z" fill="url(#wallL)"/>
+          <path d="M360 0 H242 L212 108 L238 300 H360Z" fill="url(#wallR)"/>
+          <g stroke="#6d4a9e" stroke-width="3" opacity=".55" fill="none">
+            <path d="M0 66 L104 92 M0 128 L112 142 M0 196 L116 196"/>
+            <path d="M360 66 L256 92 M360 128 L248 142 M360 196 L244 196"/>
+          </g>
+          <path d="M0 34 Q80 4 150 26 T360 22 V0 H0Z" fill="#170d30"/>
+          <g>
+            <path d="M22 70 L40 18 L56 70 L40 84Z" fill="url(#crystal)"/><path d="M40 18 L56 70 L40 84Z" fill="#e9d5ff" opacity=".55"/>
+            <path d="M58 76 L80 34 L92 78 L72 88Z" fill="url(#crystalDark)"/>
+            <path d="M288 74 L310 22 L326 74 L306 88Z" fill="url(#crystal)"/><path d="M310 22 L326 74 L306 88Z" fill="#e9d5ff" opacity=".5"/>
+            <path d="M326 80 L344 44 L354 82 L338 90Z" fill="url(#crystalDark)"/>
+          </g>
+          <path d="M58 300 L132 196 H228 L304 300Z" fill="url(#floor)"/>
+          <path d="M112 300 L162 196 M250 300 L198 196" stroke="#c7d2fe" stroke-width="4" opacity=".8"/>
+          <path d="M104 300 L158 196 M258 300 L202 196" stroke="#312e81" stroke-width="7"/>
+          <g stroke="#3d2006" stroke-width="8" stroke-linecap="round">
+            <path d="M92 288 H270"/><path d="M116 258 H244"/><path d="M134 234 H226"/><path d="M148 216 H212"/><path d="M158 204 H202"/>
+          </g>
+          <g stroke="url(#wood)" stroke-linecap="round">
+            <path d="M52 292 V74" stroke-width="20"/><path d="M308 292 V74" stroke-width="20"/><path d="M34 74 H326" stroke-width="20"/>
+            <path d="M52 150 L122 100 M308 150 L238 100 M52 226 L116 184 M308 226 L244 184" stroke-width="12"/>
+          </g>
+          <g stroke="#2e1704" stroke-width="3" opacity=".6"><path d="M46 110 H58 M46 190 H58 M302 110 H314 M302 190 H314"/></g>
+          <g class="lantern">
+            <path d="M84 84 V102" stroke="#0f172a" stroke-width="3"/>
+            <circle class="lamp-halo" cx="84" cy="122" r="34" fill="url(#lampGlow)"/>
+            <rect x="74" y="104" width="20" height="34" rx="6" fill="#451a03" stroke="#f59e0b" stroke-width="2"/>
+            <path class="flame" d="M84 112 Q92 124 84 134 Q76 124 84 112Z" fill="#fde68a"/>
+          </g>
+          <g class="lantern">
+            <path d="M276 84 V102" stroke="#0f172a" stroke-width="3"/>
+            <circle class="lamp-halo dly1" cx="276" cy="122" r="34" fill="url(#lampGlow)"/>
+            <rect x="266" y="104" width="20" height="34" rx="6" fill="#451a03" stroke="#f59e0b" stroke-width="2"/>
+            <path class="flame dly1" d="M276 112 Q284 124 276 134 Q268 124 276 112Z" fill="#fde68a"/>
+          </g>
         </g>
-        <g><circle cx="86" cy="116" r="17" fill="#fbbf24" opacity=".28"/><rect x="78" y="104" width="16" height="24" rx="5" fill="#78350f"/><circle cx="86" cy="116" r="6" fill="#fde68a"/>
-        <circle cx="274" cy="116" r="17" fill="#fbbf24" opacity=".28"/><rect x="266" y="104" width="16" height="24" rx="5" fill="#78350f"/><circle cx="274" cy="116" r="6" fill="#fde68a"/></g>
-        <path d="M118 300 L166 190 M242 300 L194 190" stroke="#8a5a1d" stroke-width="7"/>
-        <g stroke="#5d3410" stroke-width="7" stroke-linecap="round"><path d="M126 282 H234"/><path d="M140 252 H220"/><path d="M152 226 H208"/><path d="M162 204 H198"/></g>
-        <g class="miner">
-          <circle cx="132" cy="188" r="24" fill="#f2c79b"/>
-          <path d="M106 182 Q132 150 158 182 L164 190 H100Z" fill="#f5c542"/>
-          <rect x="124" y="158" width="16" height="12" rx="4" fill="#fff7e0"/><circle cx="132" cy="164" r="4" fill="#f59e0b"/>
-          <circle cx="124" cy="190" r="3" fill="#241547"/><circle cx="142" cy="190" r="3" fill="#241547"/>
-          <path d="M124 202 Q133 207 142 202" stroke="#7c4a12" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <path d="M112 214 Q132 204 152 214 L158 252 H106Z" fill="#0ea5e9"/>
-          <path d="M150 220 L184 196" stroke="#f2c79b" stroke-width="13" stroke-linecap="round"/>
-          <g class="miner-pick"><path d="M178 166 Q214 176 226 204 Q202 184 174 184Z" fill="#d8dee9"/><rect x="176" y="178" width="9" height="58" rx="4" transform="rotate(-38 180 207)" fill="#8a5a1d"/></g>
-          <path d="M116 252 L110 278 M148 252 L156 278" stroke="#334155" stroke-width="13" stroke-linecap="round"/>
+        <g class="p-front">
+          <ellipse cx="132" cy="286" rx="46" ry="10" fill="#000" opacity=".5" filter="url(#soft)"/>
+          <ellipse cx="244" cy="272" rx="54" ry="11" fill="#000" opacity=".55" filter="url(#soft)"/>
+          <g class="miner">
+            <path d="M96 222 Q84 244 94 262 L112 256 Q106 238 112 224Z" fill="#7c2d12"/>
+            <rect x="92" y="228" width="18" height="24" rx="6" fill="#9a3412"/>
+            <circle cx="132" cy="188" r="25" fill="#f2c79b"/>
+            <path d="M112 202 Q132 222 152 202 Q148 224 132 226 Q116 224 112 202Z" fill="#8a5a1d"/>
+            <circle cx="112" cy="196" r="6" fill="#f2c79b"/><circle cx="152" cy="196" r="6" fill="#f2c79b"/>
+            <path d="M104 184 Q132 148 160 184 L168 194 H96Z" fill="#f5c542"/>
+            <path d="M104 184 Q132 148 160 184 L150 184 Q132 162 114 184Z" fill="#ffe89a"/>
+            <rect x="122" y="156" width="20" height="14" rx="5" fill="#fff7e0" stroke="#b8860b" stroke-width="2"/>
+            <circle cx="132" cy="163" r="5" fill="#f59e0b"/>
+            <path class="beam" d="M140 164 L238 196 L232 226 L138 176Z" fill="#fde68a" opacity=".16"/>
+            <circle cx="123" cy="192" r="3.2" fill="#241547"/><circle cx="141" cy="192" r="3.2" fill="#241547"/>
+            <circle cx="124" cy="191" r="1" fill="#fff"/><circle cx="142" cy="191" r="1" fill="#fff"/>
+            <path d="M116 184 Q123 180 129 184 M136 184 Q142 180 148 184" stroke="#7c4a12" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+            <circle cx="114" cy="200" r="4.5" fill="#f59e0b" opacity=".45"/><circle cx="150" cy="200" r="4.5" fill="#f59e0b" opacity=".45"/>
+            <path d="M110 216 Q132 206 154 216 L160 254 H104Z" fill="#0284c7"/>
+            <path d="M110 216 Q132 206 154 216 L152 230 Q132 222 112 230Z" fill="#38bdf8"/>
+            <rect x="104" y="246" width="56" height="10" fill="#451a03"/><rect x="126" y="247" width="12" height="8" fill="#f5c542"/>
+            <path d="M150 222 L186 198" stroke="#f2c79b" stroke-width="13" stroke-linecap="round"/>
+            <circle cx="188" cy="197" r="8" fill="#78350f"/>
+            <path d="M112 224 L94 246" stroke="#f2c79b" stroke-width="12" stroke-linecap="round"/>
+            <circle cx="92" cy="248" r="7.5" fill="#78350f"/>
+            <g class="miner-pick"><path d="M178 164 Q218 174 232 206 Q204 184 172 184Z" fill="#e2e8f0"/><path d="M178 164 Q218 174 232 206 Q210 188 186 182Z" fill="#94a3b8"/><rect x="176" y="178" width="10" height="62" rx="5" transform="rotate(-38 181 209)" fill="url(#wood)"/></g>
+            <path d="M116 254 L108 282 M148 254 L158 282" stroke="#1e3a5f" stroke-width="14" stroke-linecap="round"/>
+            <path d="M96 286 H122 M146 286 H174" stroke="#451a03" stroke-width="10" stroke-linecap="round"/>
+          </g>
+          <g class="ore">
+            <path d="M192 268 Q244 238 298 268 L286 282 H204Z" fill="url(#rock)"/>
+            <path d="M204 262 L226 202 L246 262Z" fill="url(#crystal)"/><path d="M226 202 L246 262 H226Z" fill="#e9d5ff" opacity=".6"/>
+            <path d="M230 262 L256 186 L276 262Z" fill="url(#crystal)"/><path d="M256 186 L276 262 H254Z" fill="#bae6fd" opacity=".65"/>
+            <path d="M258 262 L280 216 L294 262Z" fill="#22d3ee"/><path d="M192 262 L208 228 L222 262Z" fill="#a78bfa"/>
+            <g class="sparkles" fill="#fff7cc">
+              <path d="M226 196 l2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5 7 -2.5Z"/>
+              <path class="dly1" d="M262 206 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2Z"/>
+              <path class="dly2" d="M244 232 l1.8 5 5 1.8 -5 1.8 -1.8 5 -1.8 -5 -5 -1.8 5 -1.8Z"/>
+            </g>
+          </g>
+          <g filter="url(#soft2)" opacity=".96">
+            <path d="M-6 300 L22 238 L44 300Z" fill="url(#crystalDark)"/>
+            <path d="M30 300 L52 256 L70 300Z" fill="#059669"/>
+            <path d="M366 300 L338 234 L314 300Z" fill="url(#crystalDark)"/>
+            <path d="M330 300 L310 258 L292 300Z" fill="#d97706"/>
+          </g>
+          <text id="pow" x="208" y="160" text-anchor="middle" class="pow">POW!</text>
         </g>
-        <g class="ore">
-          <ellipse cx="238" cy="262" rx="48" ry="18" fill="#475569"/>
-          <path d="M208 262 L226 208 L244 262Z" fill="url(#crystal)"/>
-          <path d="M232 262 L254 192 L272 262Z" fill="url(#crystal)" opacity=".9"/>
-          <path d="M256 262 L276 222 L290 262Z" fill="#67e8f9" opacity=".85"/>
-          <path d="M196 262 L210 232 L222 262Z" fill="#a78bfa"/>
-        </g>
-        <text id="pow" x="205" y="166" text-anchor="middle" class="pow">POW!</text>
       </svg>
       <span class="mine-caption" data-i18n="tapMine">Ketuk layar untuk menambang bijih!</span>
       <span class="tool-chip"><span data-i18n="tool">Alat</span>: <b id="tool-name">—</b> · x<b id="tool-power">1</b></span>
     </button>
     <p id="dig-result" class="result" role="status"></p>
-    <div class="quick-actions">
-      <button type="button" data-goto="panel-quest">📋<span data-i18n="dailyTasks">Tugas harian</span></button>
-      <button type="button" data-goto="panel-spin">🎡<span>Spin</span></button>
-      <button type="button" data-goto="panel-tool">🎁<span data-i18n="boxTool">Box &amp; Alat</span></button>
-    </div>
     <p class="disclaimer" data-i18n="disclaimer">Poin hanya simulasi dan hiburan. Bukan uang, tidak dijamin bisa ditukar Pi.</p>
   </section>
 
@@ -126,6 +193,7 @@
       </div>
     </div>
     <button id="spin" class="big" type="button" data-i18n="spinBtn">Spin gratis hari ini</button>
+    <p id="spin-cooldown" class="result"></p>
     <p id="spin-result" class="result" role="status"></p>
     <p class="disclaimer" data-i18n="spinNote">USDT dan Test Pi di spin adalah saldo testnet contoh, bukan hadiah asli dan bukan uang.</p>
   </section>
@@ -148,6 +216,17 @@
       <button id="upgrade-points" type="button"></button>
       <button id="upgrade-pi" type="button"></button>
     </div>
+    <div class="card pixel-card">
+      <div class="gift">🧱</div>
+      <div><b data-i18n="pixelPack">Paket Pixel</b>
+      <p data-i18n="pixelPackNote">Energi penuh + Pixel Pickaxe boost +1 tap selama 6 jam. Buy pakai Test Pi testnet lokal, atau claim gratis setelah cooldown 6 jam.</p>
+      <small id="pixel-status"></small></div>
+    </div>
+    <div class="upgrade-row">
+      <button id="pixel-buy" type="button"></button>
+      <button id="pixel-claim" type="button"></button>
+    </div>
+    <p id="pixel-result" class="result" role="status"></p>
     <p class="disclaimer" data-i18n="upgradeNote">Upgrade memakai poin simulasi atau Test Pi testnet lokal. Bukan pembayaran asli.</p>
   </section>
 
@@ -174,9 +253,9 @@
   </section>
 </main>
 
-<nav class="bottomnav">
+<nav class="side-menu" aria-label="Menu Bond Gold">
   <button type="button" data-panel="panel-dig" class="active">⛏<span data-i18n="navDig">Gali</span></button>
-  <button type="button" data-panel="panel-quest">📋<span data-i18n="dailyTasks">Tugas</span></button>
+  <button type="button" data-panel="panel-quest">📋<span data-i18n="navMission">Misi</span></button>
   <button type="button" data-panel="panel-spin">🎡<span>Spin</span></button>
   <button type="button" data-panel="panel-tool">🎁<span data-i18n="navTool">Alat</span></button>
   <button type="button" data-panel="panel-profile">👤<span data-i18n="navProfile">Profil</span></button>
