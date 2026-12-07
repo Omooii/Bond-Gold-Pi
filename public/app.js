@@ -48,6 +48,12 @@ const STRINGS = {
     needBox: "Claim box pertama dulu untuk dapat Bronze Pickaxe.",
     notEnough: "Saldo tidak cukup.", upgraded: (n) => `Alat naik ke ${n}!`,
     spinWon: (x) => `Spin dapat ${x} (testnet contoh).`,
+    ore: "Bijih", exchangeOre: "Tukarkan", oreObtained: "Bijih diperoleh", close: "Tutup",
+    oreNames: { silver: "Bijih Perak", gold: "Bijih Emas", crystal: "Bijih Kristal" },
+    oreGot: (name, qty) => `${name} x${qty} masuk tas bijih. Tukarkan jadi poin BG simulasi.`,
+    exchanged: (ore, points) => `${ore} bijih ditukarkan jadi ${points} BG (simulasi).`,
+    noOre: "Belum ada bijih. Ketuk kristal sampai pecah dulu.",
+    crystalHits: (left) => `Kristal retak! Sisa ${left} ketukan.`,
     dailyQuests: [
       ["Menambang 10 kali hari ini", "Ketuk tambang 10 kali", 50],
       ["Login harian", "Check-in hari ini", 50],
@@ -98,6 +104,12 @@ const STRINGS = {
     needBox: "Claim the first box to get the Bronze Pickaxe.",
     notEnough: "Not enough balance.", upgraded: (n) => `Tool upgraded to ${n}!`,
     spinWon: (x) => `Spin won ${x} (sample testnet).`,
+    ore: "Ore", exchangeOre: "Exchange", oreObtained: "Ore obtained", close: "Close",
+    oreNames: { silver: "Silver Ore", gold: "Gold Ore", crystal: "Crystal Ore" },
+    oreGot: (name, qty) => `${name} x${qty} added to your ore bag. Exchange it for simulation BG points.`,
+    exchanged: (ore, points) => `${ore} ore exchanged for ${points} BG (simulation).`,
+    noOre: "No ore yet. Tap the crystal until it breaks first.",
+    crystalHits: (left) => `Crystal cracking! ${left} taps left.`,
     dailyQuests: [
       ["Mine 10 times today", "Tap the mine 10 times", 50],
       ["Daily login", "Check in today", 50],
@@ -117,7 +129,7 @@ function load() {
   } catch { return {}; }
 }
 const state = Object.assign(
-  { points: 0, usdt: 0, testPi: 5, toolLevel: 0, boxClaimed: false, lastSpin: "", lastSpinAt: 0, pixelLastClaimAt: 0, pixelBoostUntil: 0, daily: { date: "", digs: 0, spun: false, tasksDone: [] }, energy: MAX_ENERGY, digs: 0, best: 0, streak: 0, lastCheckin: "", questsDone: [], lang: "id", energyAt: Date.now(), username: "", uid: "" },
+  { points: 0, usdt: 0, testPi: 5, toolLevel: 0, boxClaimed: false, lastSpin: "", lastSpinAt: 0, pixelLastClaimAt: 0, pixelBoostUntil: 0, daily: { date: "", digs: 0, spun: false, tasksDone: [] }, energy: MAX_ENERGY, ores: { silver: 0, gold: 0, crystal: 0 }, crystalHp: 5, crystalMax: 5, digs: 0, best: 0, streak: 0, lastCheckin: "", questsDone: [], lang: "id", energyAt: Date.now(), username: "", uid: "" },
   load()
 );
 // Energy refills 1 per minute.
@@ -136,6 +148,19 @@ const TOOL_POWER = [1, 2, 3, 5, 8];
 const SPIN_COOLDOWN_MS = 24 * 60 * 60 * 1000;
 const PIXEL_COOLDOWN_MS = 6 * 60 * 60 * 1000;
 const PIXEL_PRICE_PI = 0.5;
+const HIT_WORDS = ["POW!", "CRACK!", "BANG!", "SMASH!"];
+const ORE_TYPES = [
+  { key: "silver", icon: "🥈", rate: 5, chance: 0.55 },
+  { key: "gold", icon: "🥇", rate: 15, chance: 0.85 },
+  { key: "crystal", icon: "💎", rate: 30, chance: 1 },
+];
+const EPOCH_MS = 6 * 60 * 60 * 1000;
+if (!state.ores || typeof state.ores !== "object") state.ores = { silver: 0, gold: 0, crystal: 0 };
+for (const o of ORE_TYPES) state.ores[o.key] = Number(state.ores[o.key] || 0);
+if (!state.crystalMax || state.crystalMax < 1) state.crystalMax = 5;
+if (!state.crystalHp || state.crystalHp < 1 || state.crystalHp > state.crystalMax) state.crystalHp = state.crystalMax;
+const oreTotal = () => ORE_TYPES.reduce((sum, o) => sum + state.ores[o.key], 0);
+const oreValue = () => ORE_TYPES.reduce((sum, o) => sum + state.ores[o.key] * o.rate, 0);
 // Migrate old daily-spin state to the 24h cooldown timestamp.
 if (!state.lastSpinAt && state.lastSpin) {
   const parsed = new Date(`${state.lastSpin}T00:00:00`).getTime();
@@ -193,7 +218,6 @@ function render() {
   $("#profile-uid").textContent = state.uid || "—";
   $("#login").textContent = state.username || t().login;
   $("#points").textContent = state.points.toLocaleString();
-  $("#usdt").textContent = fmt(state.usdt);
   $("#testpi").textContent = fmt(state.testPi);
   const toolName = t().tools[state.toolLevel] || t().tools[0];
   $("#tool-name").textContent = toolName;
@@ -222,6 +246,15 @@ function render() {
     upP.textContent = `${UPGRADE_POINTS[next].toLocaleString()} BG`;
     upPi.textContent = `${UPGRADE_PI[next]} Test Pi`;
   }
+  $("#ore-count").textContent = oreTotal();
+  const exchangeBtn = $("#exchange-ore");
+  if (exchangeBtn) {
+    exchangeBtn.disabled = oreTotal() <= 0;
+    exchangeBtn.textContent = oreTotal() > 0 ? `${t().exchangeOre} (${oreTotal()} → ${oreValue()} BG)` : t().exchangeOre;
+  }
+  const damage = state.crystalMax - state.crystalHp;
+  const cracks = $("#crystal-cracks");
+  if (cracks) cracks.dataset.stage = damage <= 0 ? "0" : damage < state.crystalMax / 3 ? "1" : damage < (state.crystalMax * 2) / 3 ? "2" : "3";
   renderCooldowns();
   $("#energy").textContent = `${state.energy}/${MAX_ENERGY}`;
   $("#energy-bar").style.width = `${(state.energy / MAX_ENERGY) * 100}%`;
@@ -257,25 +290,68 @@ $("#dig").addEventListener("pointermove", (event) => {
   event.currentTarget.style.setProperty("--py", y.toFixed(3));
 }, { passive: true });
 
-// Digging: random simulated find, energy cost 1.
+// Digging: tap the crystal several times (POW/CRACK/BANG/SMASH), it cracks
+// then breaks into ore (silver/gold/crystal) shown in an "ore obtained"
+// popup. Ore is exchanged for simulation BG points with the Tukarkan button.
+let hitIndex = 0;
 $("#dig").addEventListener("click", () => {
+  if (!$("#ore-popup").hidden) return;
   if (state.energy <= 0) { $("#dig-result").textContent = t().noEnergy; return; }
   state.energy -= 1;
   state.energyAt = Date.now();
   state.digs += 1;
   state.daily.digs += 1;
-  const roll = Math.random();
-  const found = roll < 0.6 ? 1 + Math.floor(Math.random() * 5)
-    : roll < 0.9 ? 6 + Math.floor(Math.random() * 15)
-    : 21 + Math.floor(Math.random() * 30);
-  const total = found * tapPower();
-  state.points += total;
-  state.best = Math.max(state.best, total);
-  $("#dig-result").textContent = t().found(total);
+  state.crystalHp -= 1;
+  const pow = $("#pow");
+  if (pow) pow.textContent = HIT_WORDS[hitIndex++ % HIT_WORDS.length];
   const mine = $("#dig");
   mine.classList.remove("hit"); void mine.offsetWidth; mine.classList.add("hit");
+  if (state.crystalHp > 0) {
+    $("#dig-result").textContent = t().crystalHits(state.crystalHp);
+    save(); render();
+    return;
+  }
+  // Crystal breaks: roll ore type, quantity scales with tap power.
+  const roll = Math.random();
+  const ore = ORE_TYPES.find((o) => roll < o.chance) || ORE_TYPES[0];
+  const qty = (1 + Math.floor(Math.random() * 3)) * tapPower();
+  state.ores[ore.key] += qty;
+  state.best = Math.max(state.best, qty * ore.rate);
+  state.crystalMax = 4 + Math.floor(Math.random() * 4); // next crystal: 4-7 taps
+  state.crystalHp = state.crystalMax;
+  mine.classList.remove("break"); void mine.offsetWidth; mine.classList.add("break");
+  $("#ore-popup-icon").textContent = ore.icon;
+  $("#ore-popup-text").textContent = t().oreGot(t().oreNames[ore.key], qty);
+  $("#ore-popup").hidden = false;
+  $("#dig-result").textContent = t().oreGot(t().oreNames[ore.key], qty);
   save(); render();
 });
+$("#ore-popup-close").addEventListener("click", () => { $("#ore-popup").hidden = true; });
+$("#exchange-ore").addEventListener("click", () => {
+  const total = oreTotal();
+  if (total <= 0) { $("#dig-result").textContent = t().noOre; return; }
+  const points = oreValue();
+  state.points += points;
+  state.ores = { silver: 0, gold: 0, crystal: 0 };
+  $("#dig-result").textContent = t().exchanged(total, points);
+  save(); render();
+});
+
+// Epoch timer: 6-hour epochs with a live countdown.
+function renderEpoch() {
+  const now = Date.now();
+  const epoch = Math.floor(now / EPOCH_MS);
+  const left = EPOCH_MS - (now % EPOCH_MS);
+  const s = Math.floor(left / 1000);
+  const hh = String(Math.floor(s / 3600)).padStart(2, "0");
+  const mm = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+  const ss = String(s % 60).padStart(2, "0");
+  const num = $("#epoch-number"), timer = $("#epoch-timer");
+  if (num) num.textContent = (epoch % 1000) + 1;
+  if (timer) timer.textContent = `${hh}:${mm}:${ss}`;
+}
+renderEpoch();
+setInterval(renderEpoch, 1000);
 
 $("#checkin").addEventListener("click", () => {
   if (state.lastCheckin === today()) { $("#checkin-result").textContent = t().alreadyCheckedIn; return; }
@@ -289,7 +365,7 @@ $("#checkin").addEventListener("click", () => {
 });
 
 $("#reset").addEventListener("click", () => {
-  Object.assign(state, { points: 0, usdt: 0, testPi: 5, toolLevel: 0, boxClaimed: false, lastSpin: "", lastSpinAt: 0, pixelLastClaimAt: 0, pixelBoostUntil: 0, daily: { date: today(), digs: 0, spun: false, tasksDone: [] }, energy: MAX_ENERGY, digs: 0, best: 0, streak: 0, lastCheckin: "", questsDone: [] });
+  Object.assign(state, { points: 0, usdt: 0, testPi: 5, toolLevel: 0, boxClaimed: false, lastSpin: "", lastSpinAt: 0, pixelLastClaimAt: 0, pixelBoostUntil: 0, daily: { date: today(), digs: 0, spun: false, tasksDone: [] }, energy: MAX_ENERGY, ores: { silver: 0, gold: 0, crystal: 0 }, crystalHp: 5, crystalMax: 5, digs: 0, best: 0, streak: 0, lastCheckin: "", questsDone: [] });
   save(); render();
 });
 

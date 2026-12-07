@@ -41,7 +41,7 @@
     <div class="hud" aria-label="Saldo testnet">
       <span>⛏ <b id="energy">50/50</b></span>
       <span>◆ <b id="points">0</b> BG</span>
-      <span>₮ <b id="usdt">0</b> USDT<small>testnet</small></span>
+      <span>💎 <b id="ore-count">0</b> <span data-i18n="ore">Bijih</span></span>
       <span>π <b id="testpi">0</b> Test Pi</span>
     </div>
     <div class="energybar"><i id="energy-bar"></i></div>
@@ -207,7 +207,7 @@
             <circle cx="210" cy="340" r="11" fill="#78350f"/><circle cx="210" cy="340" r="11" fill="none" stroke="#451a03" stroke-width="3"/>
             <circle cx="224" cy="400" r="11" fill="#78350f"/><circle cx="224" cy="400" r="11" fill="none" stroke="#451a03" stroke-width="3"/>
           </g>
-          <g class="ore" transform="translate(-10 4)">
+          <g class="ore target-crystal" id="target-crystal" transform="translate(-10 4)">
             <path d="M188 518 Q252 478 322 518 L306 538 H204Z" fill="url(#rock)"/>
             <path d="M202 512 L228 420 L252 512Z" fill="url(#crystal)"/><path d="M228 420 L252 512 H228Z" fill="#f0e2ff" opacity=".6"/>
             <path d="M234 512 L264 398 L288 512Z" fill="url(#crystal)"/><path d="M264 398 L288 512 H262Z" fill="#bae6fd" opacity=".65"/>
@@ -215,6 +215,11 @@
             <path d="M188 512 L206 462 L224 512Z" fill="#a78bfa"/>
             <path d="M292 512 L310 470 L322 512Z" fill="url(#crystalGreen)"/>
             <g fill="url(#gold)"><circle cx="222" cy="516" r="5"/><circle cx="282" cy="522" r="4.4"/><circle cx="252" cy="528" r="3.6"/></g>
+            <g id="crystal-cracks" class="crystal-cracks" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round">
+              <path class="crack crack-1" d="M264 408 L254 448 L268 478 L256 510"/>
+              <path class="crack crack-2" d="M254 448 L228 462 M268 478 L294 462 M228 430 L244 456"/>
+              <path class="crack crack-3" d="M244 456 L216 486 M268 478 L300 496 M254 448 L282 430 M240 492 L262 512"/>
+            </g>
             <g class="sparkles" fill="#fff7cc">
               <path d="M230 412 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3Z"/>
               <path class="dly1" d="M270 428 l2.4 7 7 2.4 -7 2.4 -2.4 7 -2.4 -7 -7 -2.4 7 -2.4Z"/>
@@ -236,6 +241,18 @@
       <span class="mine-caption" data-i18n="tapMine">Ketuk layar untuk menambang bijih!</span>
       <span class="tool-chip"><span data-i18n="tool">Alat</span>: <b id="tool-name">—</b> · x<b id="tool-power">1</b></span>
     </button>
+    <div class="mine-actions">
+      <button id="exchange-ore" class="exchange-ore" type="button" data-i18n="exchangeOre">Tukarkan</button>
+      <span class="epoch-pill">⏱ Epoch <b id="epoch-number">1</b> · <b id="epoch-timer">00:00:00</b></span>
+    </div>
+    <div id="ore-popup" class="ore-popup" role="dialog" aria-modal="true" aria-labelledby="ore-popup-title" hidden>
+      <div class="ore-popup-card">
+        <div id="ore-popup-icon" class="ore-popup-icon">💎</div>
+        <h3 id="ore-popup-title" data-i18n="oreObtained">Bijih diperoleh</h3>
+        <p id="ore-popup-text"></p>
+        <button id="ore-popup-close" class="big" type="button" data-i18n="close">Tutup</button>
+      </div>
+    </div>
     <p id="dig-result" class="result" role="status"></p>
     <p class="disclaimer" data-i18n="disclaimer">Poin hanya simulasi dan hiburan. Bukan uang, tidak dijamin bisa ditukar Pi.</p>
   </section>
