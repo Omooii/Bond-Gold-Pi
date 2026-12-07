@@ -6,7 +6,7 @@ Prototipe aplikasi kedua Pi Next: game **tap-to-earn gali harta karun** bertema 
 
 ## Fitur
 
-- **Tambang** — tampilan terowongan kristal **pseudo-3D berlapis** karya orisinal CSS/SVG (perspektif, kedalaman, bayangan, cahaya lentera, kristal berkilau, parallax halus), karakter penambang detail memegang **pickaxe pixel dengan kedua tangan**, scene tambang **penuh sampai bawah layar** tanpa ruang kosong, ketuk kristal beberapa kali (**POW/CRACK/BANG/SMASH**), kristal retak lalu pecah jadi bijih perak/emas/kristal dengan popup **Bijih diperoleh** (tombol Tutup), HUD energi/bijih/poin/Test Pi, tombol **Tukarkan** bijih jadi poin BG simulasi, timer **Epoch** berjalan, energi 50 (terisi 1/menit)
+- **Tambang** — tampilan terowongan kristal **pseudo-3D berlapis** karya orisinal CSS/SVG (perspektif, kedalaman, bayangan, cahaya lentera, kristal berkilau, parallax halus), karakter penambang detail memegang **pickaxe pixel dengan kedua tangan**, scene tambang **penuh sampai bawah layar** tanpa ruang kosong, karakter ikut gerak menambang (badan/lengan/pickaxe berayun), **tekan tahan untuk ancang-ancang lalu lepas menghantam**, ketuk kristal beberapa kali (**POW/CRACK/BANG/SMASH**), kristal retak lalu pecah jadi bijih perak/emas/kristal dengan popup **Bijih diperoleh** (tombol Tutup), HUD energi/bijih/poin/Test Pi, tombol **Tukarkan** bijih jadi poin BG simulasi, timer **Epoch** berjalan, energi 50 (terisi 1/menit)
 - **Tugas harian + login harian** — menambang 10x, check-in, spin, claim box; runtutan 7 hari
 - **Spin** — berisi poin, USDT testnet contoh, dan Test Pi; **cooldown 24 jam** setelah spin. Bukan hadiah asli/uang
 - **Paket Pixel** — energi penuh + Pixel Pickaxe boost +1 tap 6 jam; buy pakai 0,5 Test Pi testnet lokal atau claim gratis setelah **cooldown 6 jam**
@@ -16,7 +16,7 @@ Prototipe aplikasi kedua Pi Next: game **tap-to-earn gali harta karun** bertema 
 - **Profil** — username + UID Pi setelah login, poin, total galian, temuan terbesar, reset lokal
 - **Pengaturan** — bahasa **ID/EN**, tautan **Lisensi**, **Privacy**, **Terms**
 - **Login Pi** — Pi SDK pola AgentPay Wallet di Pi Browser (`sandbox: true` hanya di localhost/Pi Sandbox; mati di frontend terdeploy). Username tampil di Profil. Belum ada verifikasi token server-side.
-- UI mobile kompak, layar tambang lebar dan tinggi penuh sampai bawah layar, menu Spin/Misi/Alat/Profil di pinggir layar, tanpa scroll panjang
+- UI mobile kompak, layar tambang lebar dan tinggi penuh sampai bawah layar, menu Spin/Misi/Alat/Profil di pinggir **kiri** layar supaya area nambang terlihat, tanpa scroll panjang
 - State permainan lokal di `localStorage` browser
 
 ## Jalan lokal

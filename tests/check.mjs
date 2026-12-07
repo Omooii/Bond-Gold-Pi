@@ -13,8 +13,9 @@ for (const f of required) {
 execFileSync("node", ["--check", root + "public/app.js"]);
 const html = readFileSync(root + "public/index.html", "utf8");
 const js = readFileSync(root + "public/app.js", "utf8");
-for (const needle of ["tidak dijamin bisa ditukar Pi", "sdk.minepi.com", "panel-dig", "panel-quest", "panel-spin", "panel-tool", "Ketuk layar untuk menambang bijih", "Box claim pertama", "Bronze Pickaxe", "USDT testnet", "bukan hadiah asli", "loading-fill", "Sedang menggali harta", "profile-username", "language-select", "license.html", "privacy.html", "terms.html", "side-menu", "cooldown 24 jam", "Paket Pixel", "cooldown 6 jam", "SPIN_COOLDOWN_MS", "PIXEL_COOLDOWN_MS", "preserveAspectRatio", "pseudo-3D", "p-front", "lamp-halo", "sparkles", "pointermove", "360 560", "pixel-pickaxe", "two-hands", "full-height mine scene", "POW!", "CRACK!", "BANG!", "SMASH!", "Bijih diperoleh", "Tukarkan", "Epoch", "ore-popup", "crystal-cracks", "exchange-ore", "epoch-timer"]) {
-  if (!html.includes(needle) && !js.includes(needle)) { console.error("MISSING TEXT", needle); failed++; }
+const css = readFileSync(root + "public/styles.css", "utf8");
+for (const needle of ["tidak dijamin bisa ditukar Pi", "sdk.minepi.com", "panel-dig", "panel-quest", "panel-spin", "panel-tool", "Tekan tahan ancang-ancang, lepas menghantam", "Box claim pertama", "Bronze Pickaxe", "USDT testnet", "bukan hadiah asli", "loading-fill", "Sedang menggali harta", "profile-username", "language-select", "license.html", "privacy.html", "terms.html", "side-menu", "cooldown 24 jam", "Paket Pixel", "cooldown 6 jam", "SPIN_COOLDOWN_MS", "PIXEL_COOLDOWN_MS", "preserveAspectRatio", "pseudo-3D", "p-front", "lamp-halo", "sparkles", "pointermove", "360 560", "pixel-pickaxe", "two-hands", "full-height mine scene", "POW!", "CRACK!", "BANG!", "SMASH!", "Bijih diperoleh", "Tukarkan", "Epoch", "ore-popup", "crystal-cracks", "exchange-ore", "epoch-timer", "miner-upper", "side-menu-left", "winding", "pointerdown", "pointerup", "charge-bar"]) {
+  if (!html.includes(needle) && !js.includes(needle) && !css.includes(needle)) { console.error("MISSING TEXT", needle); failed++; }
 }
 if (/private.?key|seed phrase.*=|api[_-]?key\s*=\s*["'][^"']+/i.test(js)) {
   console.error("SECRET-LIKE CONTENT"); failed++;

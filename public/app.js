@@ -30,7 +30,7 @@ const STRINGS = {
     loginOk: (u) => `Login Pi sebagai ${u} (testnet).`,
     loginFail: (m) => `Login dibatalkan atau gagal: ${m}`,
     day: "Hari",
-    tapMine: "Ketuk layar untuk menambang bijih!", tool: "Alat", dailyTasks: "Tugas harian",
+    tapMine: "Tekan tahan ancang-ancang, lepas menghantam!", tool: "Alat", dailyTasks: "Tugas harian",
     dailyLogin: "Login harian", boxTool: "Box & Alat", navTool: "Alat",
     spinBtn: "Spin gratis (cooldown 24 jam)", spinCost: "Spin lagi (50 BG)", navMission: "Misi",
     spinCooldown: (x) => `Cooldown spin 24 jam: tunggu ${x} lagi.`, spinReady: "Spin siap. Cooldown berikutnya 24 jam setelah spin.",
@@ -86,7 +86,7 @@ const STRINGS = {
     loginOk: (u) => `Logged in with Pi as ${u} (testnet).`,
     loginFail: (m) => `Login cancelled or failed: ${m}`,
     day: "Day",
-    tapMine: "Tap the screen to mine ore!", tool: "Tool", dailyTasks: "Daily tasks",
+    tapMine: "Hold to wind up, release to strike!", tool: "Tool", dailyTasks: "Daily tasks",
     dailyLogin: "Daily login", boxTool: "Box & Tool", navTool: "Tool",
     spinBtn: "Free spin (24h cooldown)", spinCost: "Spin again (50 BG)", navMission: "Missions",
     spinCooldown: (x) => `Spin 24h cooldown: wait ${x} more.`, spinReady: "Spin ready. Next cooldown is 24 hours after spinning.",
@@ -294,7 +294,7 @@ $("#dig").addEventListener("pointermove", (event) => {
 // then breaks into ore (silver/gold/crystal) shown in an "ore obtained"
 // popup. Ore is exchanged for simulation BG points with the Tukarkan button.
 let hitIndex = 0;
-$("#dig").addEventListener("click", () => {
+function strikeMine() {
   if (!$("#ore-popup").hidden) return;
   if (state.energy <= 0) { $("#dig-result").textContent = t().noEnergy; return; }
   state.energy -= 1;
@@ -325,6 +325,37 @@ $("#dig").addEventListener("click", () => {
   $("#ore-popup").hidden = false;
   $("#dig-result").textContent = t().oreGot(t().oreNames[ore.key], qty);
   save(); render();
+}
+// Hold to wind up (ancang-ancang): press and hold, body/arms/pickaxe pull
+// back; release to strike. A quick tap still strikes once. Keyboard click
+// (no pointer) also strikes via the click fallback below.
+let holdStartedAt = 0;
+let lastPointerStrikeAt = 0;
+const digBtn = $("#dig");
+digBtn.addEventListener("pointerdown", (event) => {
+  if (!$("#ore-popup").hidden) return;
+  if (state.energy <= 0) { $("#dig-result").textContent = t().noEnergy; return; }
+  holdStartedAt = Date.now();
+  digBtn.classList.add("winding");
+  digBtn.setPointerCapture?.(event.pointerId);
+});
+function endHold(strike) {
+  if (!holdStartedAt) return;
+  const heldMs = Date.now() - holdStartedAt;
+  holdStartedAt = 0;
+  digBtn.classList.remove("winding");
+  if (!strike) return;
+  digBtn.classList.toggle("charged", heldMs >= 450);
+  lastPointerStrikeAt = Date.now();
+  strikeMine();
+  setTimeout(() => digBtn.classList.remove("charged"), 500);
+}
+digBtn.addEventListener("pointerup", () => endHold(true));
+digBtn.addEventListener("pointercancel", () => endHold(false));
+digBtn.addEventListener("contextmenu", (event) => event.preventDefault());
+digBtn.addEventListener("click", () => {
+  if (Date.now() - lastPointerStrikeAt < 400) return; // already struck on pointerup
+  strikeMine();
 });
 $("#ore-popup-close").addEventListener("click", () => { $("#ore-popup").hidden = true; });
 $("#exchange-ore").addEventListener("click", () => {

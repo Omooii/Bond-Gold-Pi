@@ -172,3 +172,32 @@ main{flex:1;min-height:0;overflow-y:auto;padding:0}
 .ore-popup-card h3{margin:8px 0 4px;font-size:24px;color:#ffe89a}
 .ore-popup-card p{color:#d8c690;font-weight:700;margin:0 0 16px}
 @media (prefers-reduced-motion:reduce){.mine.break .ore,.ore-popup-card{animation:none}}
+
+/* Side menu on the LEFT so the mining crystal (right) stays visible */
+.side-menu{left:8px;right:auto}
+.panel{padding:0 16px 20px 76px}
+#panel-dig{padding:0}
+.mine .hud{left:70px;right:8px}
+.mine .energybar{left:72px;right:10px}
+.tool-chip{left:auto;right:10px}
+.mine-caption{left:calc(50% + 30px)}
+.mine-actions{left:calc(50% + 30px)}
+#panel-dig .result{left:76px;right:16px}
+#panel-dig .disclaimer{left:76px;right:16px}
+
+/* Miner body/arms/pickaxe swing together; hold = windup ancang-ancang */
+.miner-upper{transform-box:view-box;transform-origin:128px 432px;animation:miner-idle 1.8s ease-in-out infinite alternate;transition:transform .45s ease-out}
+@keyframes miner-idle{from{transform:rotate(-.6deg) translateY(0)}to{transform:rotate(.8deg) translateY(-2px)}}
+.mine.winding .miner-upper{animation:none;transform:rotate(-7deg) translate(-6px,3px)}
+.mine.winding .miner-pick{transform:rotate(-20deg);transition:transform .45s ease-out}
+.miner-pick{transition:transform .18s ease-out}
+.mine.hit .miner-upper{animation:miner-swing .42s ease-out}
+@keyframes miner-swing{0%{transform:rotate(-7deg) translate(-6px,3px)}45%{transform:rotate(6deg) translate(5px,2px)}70%{transform:rotate(3deg) translate(2px,0)}100%{transform:rotate(0) translate(0,0)}}
+.mine.hit.charged .miner-upper{animation:miner-swing-charged .5s ease-out}
+@keyframes miner-swing-charged{0%{transform:rotate(-9deg) translate(-8px,4px)}40%{transform:rotate(9deg) translate(8px,3px)}100%{transform:rotate(0) translate(0,0)}}
+.mine{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.charge-bar{position:absolute;left:calc(50% + 30px);bottom:132px;transform:translateX(-50%);width:150px;height:8px;background:#120a24cc;border:1px solid #f5c54288;border-radius:999px;overflow:hidden;opacity:0;transition:opacity .15s;pointer-events:none;z-index:4}
+.charge-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b8860b,#ffd970)}
+.mine.winding .charge-bar{opacity:1}
+.mine.winding .charge-bar i{width:100%;transition:width .45s linear}
+@media (prefers-reduced-motion:reduce){.miner-upper{animation:none;transition:none}.mine.hit .miner-upper,.mine.hit.charged .miner-upper{animation:none}.mine.winding .miner-upper,.mine.winding .miner-pick{transform:none}}

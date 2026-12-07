@@ -37,7 +37,7 @@
 
 <main>
   <section class="panel active" id="panel-dig">
-    <button id="dig" class="mine" type="button" aria-label="Ketuk layar untuk menambang bijih">
+    <button id="dig" class="mine" type="button" aria-label="Tekan tahan untuk ancang-ancang, lepas untuk menghantam kristal">
     <div class="hud" aria-label="Saldo testnet">
       <span>⛏ <b id="energy">50/50</b></span>
       <span>◆ <b id="points">0</b> BG</span>
@@ -76,6 +76,7 @@
             <path d="M126 158 L138 112 L148 162 L136 172Z"/><path d="M216 162 L230 116 L238 164 L226 174Z"/>
             <path d="M148 128 L157 96 L164 130 L155 138Z" opacity=".7"/><path d="M196 130 L206 98 L212 132 L203 140Z" opacity=".7"/>
             <path d="M104 220 L116 184 L124 224 L113 232Z" opacity=".6"/><path d="M238 224 L250 188 L257 226 L247 234Z" opacity=".6"/>
+            </g>
           </g>
           <g stroke="#0a0518" stroke-width="2" opacity=".5" fill="none">
             <path d="M132 250 l14 18 -8 16 M228 246 l-12 20 10 14 M164 150 l8 22 -12 12"/>
@@ -164,6 +165,10 @@
             <path d="M82 372 Q64 408 78 442 L102 432 Q92 402 102 378Z" fill="#7c2d12"/>
             <rect x="76" y="384" width="24" height="36" rx="8" fill="#9a3412"/>
             <rect x="82" y="394" width="12" height="12" rx="3" fill="#f5c542"/>
+            <path d="M108 432 L96 516 M150 432 L164 516" stroke="#1e3a5f" stroke-width="19" stroke-linecap="round"/>
+            <path d="M78 524 H116 M148 524 H188" stroke="#451a03" stroke-width="13" stroke-linecap="round"/>
+            <!-- miner-upper: body, arms and pickaxe swing together; hold = windup -->
+            <g class="miner-upper">
             <circle cx="128" cy="316" r="34" fill="#f2c79b"/>
             <path d="M100 336 Q128 364 156 336 Q150 368 128 370 Q106 368 100 336Z" fill="#8a5a1d"/>
             <circle cx="99" cy="326" r="8" fill="#f2c79b"/><circle cx="157" cy="326" r="8" fill="#f2c79b"/>
@@ -179,8 +184,6 @@
             <path d="M98 360 Q128 346 158 360 L166 430 H90Z" fill="#0284c7"/>
             <path d="M98 360 Q128 346 158 360 L155 380 Q128 368 101 380Z" fill="#38bdf8"/>
             <rect x="90" y="418" width="76" height="14" fill="#451a03"/><rect x="120" y="420" width="16" height="10" fill="#f5c542"/>
-            <path d="M108 432 L96 516 M150 432 L164 516" stroke="#1e3a5f" stroke-width="19" stroke-linecap="round"/>
-            <path d="M78 524 H116 M148 524 H188" stroke="#451a03" stroke-width="13" stroke-linecap="round"/>
             <!-- both arms reach to the pixel pickaxe handle: two-hands grip -->
             <path d="M152 372 L206 342" stroke="#f2c79b" stroke-width="17" stroke-linecap="round"/>
             <path d="M104 378 L222 398" stroke="#e8b98a" stroke-width="16" stroke-linecap="round"/>
@@ -203,9 +206,9 @@
                   <rect x="218" y="306" width="5" height="144" fill="#e0a44a" opacity=".8"/>
                 </g>
               </g>
-            </g>
             <circle cx="210" cy="340" r="11" fill="#78350f"/><circle cx="210" cy="340" r="11" fill="none" stroke="#451a03" stroke-width="3"/>
             <circle cx="224" cy="400" r="11" fill="#78350f"/><circle cx="224" cy="400" r="11" fill="none" stroke="#451a03" stroke-width="3"/>
+            </g>
           </g>
           <g class="ore target-crystal" id="target-crystal" transform="translate(-10 4)">
             <path d="M188 518 Q252 478 322 518 L306 538 H204Z" fill="url(#rock)"/>
@@ -238,7 +241,8 @@
         </g>
         <rect width="360" height="560" fill="url(#vignette)" pointer-events="none"/>
       </svg>
-      <span class="mine-caption" data-i18n="tapMine">Ketuk layar untuk menambang bijih!</span>
+      <span class="mine-caption" data-i18n="tapMine">Tekan tahan ancang-ancang, lepas menghantam!</span>
+      <span class="charge-bar" aria-hidden="true"><i></i></span>
       <span class="tool-chip"><span data-i18n="tool">Alat</span>: <b id="tool-name">—</b> · x<b id="tool-power">1</b></span>
     </button>
     <div class="mine-actions">
@@ -343,7 +347,8 @@
   </section>
 </main>
 
-<nav class="side-menu" aria-label="Menu Bond Gold">
+<!-- side-menu-left: menu di kiri, area nambang kanan terlihat -->
+<nav class="side-menu side-menu-left" aria-label="Menu Bond Gold">
   <button type="button" data-panel="panel-dig" class="active">⛏<span data-i18n="navDig">Gali</span></button>
   <button type="button" data-panel="panel-quest">📋<span data-i18n="navMission">Misi</span></button>
   <button type="button" data-panel="panel-spin">🎡<span>Spin</span></button>
