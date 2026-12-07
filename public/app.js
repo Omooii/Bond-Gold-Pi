@@ -21,7 +21,8 @@ const STRINGS = {
     profileTitle: "Profil", totalDigs: "Total galian", bestFind: "Temuan terbesar",
     status: "Status", simulation: "simulasi", reset: "Reset poin lokal",
     navDig: "Gali", navCheckin: "Check-in", navQuest: "Quest", navProfile: "Profil",
-    found: (n) => `Ketemu ${n} BG!`, noEnergy: "Energi habis. Tunggu terisi lagi.",
+    found: (n) => `Ketemu ${n} BG!`, noEnergy: "Energi 0 — tetap bisa menambang, bijih kecil saja.",
+    energyFull: "Energi penuh", energyRefill: (x) => `+1 energi dalam ${x} · energi 0 tetap bisa menambang (bijih kecil)`,
     checkedIn: (n) => `Check-in berhasil +${n} BG.`, alreadyCheckedIn: "Sudah check-in hari ini.",
     claim: "Klaim", claimed: "Selesai",
     quests: [
@@ -83,7 +84,8 @@ const STRINGS = {
     profileTitle: "Profile", totalDigs: "Total digs", bestFind: "Biggest find",
     status: "Status", simulation: "simulation", reset: "Reset local points",
     navDig: "Dig", navCheckin: "Check-in", navQuest: "Quest", navProfile: "Profile",
-    found: (n) => `Found ${n} BG!`, noEnergy: "Out of energy. Wait for refill.",
+    found: (n) => `Found ${n} BG!`, noEnergy: "Energy 0 — you can still mine for small ore.",
+    energyFull: "Energy full", energyRefill: (x) => `+1 energy in ${x} · at 0 energy you can still mine (small ore)`,
     checkedIn: (n) => `Checked in +${n} BG.`, alreadyCheckedIn: "Already checked in today.",
     claim: "Claim", claimed: "Done",
     quests: [
@@ -133,6 +135,7 @@ const STRINGS = {
 
 const KEY = "bondgold-v1";
 const MAX_ENERGY = 50;
+const ENERGY_REFILL_MS = 10000; // +1 energy every 10 seconds
 const today = () => new Date().toISOString().slice(0, 10);
 
 function load() {
@@ -144,12 +147,19 @@ const state = Object.assign(
   { points: 0, usdt: 0, testPi: 5, toolLevel: 0, boxClaimed: false, lastSpin: "", lastSpinAt: 0, pixelLastClaimAt: 0, pixelBoostUntil: 0, daily: { date: "", digs: 0, spun: false, tasksDone: [] }, energy: MAX_ENERGY, ores: { silver: 0, gold: 0, crystal: 0 }, crystalHp: 5, crystalMax: 5, digs: 0, best: 0, streak: 0, lastCheckin: "", questsDone: [], lang: "id", energyAt: Date.now(), username: "", uid: "", authMode: "" },
   load()
 );
-// Energy refills 1 per minute.
-const refilled = Math.floor((Date.now() - state.energyAt) / 60000);
-if (refilled > 0) {
+// Energy refills +1 every 10 seconds. Keep the remainder so the
+// countdown is honest and tapping never resets the refill timer.
+function applyEnergyRefill(now = Date.now()) {
+  state.energy = Math.max(0, Math.min(MAX_ENERGY, Number(state.energy) || 0));
+  if (!Number.isFinite(state.energyAt) || state.energyAt > now) state.energyAt = now;
+  if (state.energy >= MAX_ENERGY) { state.energyAt = now; return false; }
+  const refilled = Math.floor((now - state.energyAt) / ENERGY_REFILL_MS);
+  if (refilled <= 0) return false;
   state.energy = Math.min(MAX_ENERGY, state.energy + refilled);
-  state.energyAt = Date.now();
+  state.energyAt = state.energy >= MAX_ENERGY ? now : state.energyAt + refilled * ENERGY_REFILL_MS;
+  return true;
 }
+applyEnergyRefill();
 // Existing Pi players keep their identity; everyone else starts unchosen
 // and may pick Guest (full play, local progress) or Pi login anytime.
 if (state.authMode !== "guest" && state.authMode !== "pi") {
@@ -283,6 +293,14 @@ function render() {
   renderCooldowns();
   $("#energy").textContent = `${state.energy}/${MAX_ENERGY}`;
   $("#energy-bar").style.width = `${(state.energy / MAX_ENERGY) * 100}%`;
+  const refillEl = $("#energy-refill");
+  if (refillEl) {
+    if (state.energy >= MAX_ENERGY) refillEl.textContent = t().energyFull;
+    else {
+      const leftMs = Math.max(0, state.energyAt + ENERGY_REFILL_MS - Date.now());
+      refillEl.textContent = t().energyRefill(`${Math.ceil(leftMs / 1000)}d`);
+    }
+  }
   $("#streak").textContent = state.streak;
   $("#profile-points").textContent = `${state.points.toLocaleString()} BG`;
   $("#profile-digs").textContent = state.digs;
@@ -315,9 +333,12 @@ function render() {
 let hitIndex = 0;
 function strikeMine() {
   if (!$("#ore-popup").hidden) return;
-  if (state.energy <= 0) { $("#dig-result").textContent = t().noEnergy; return; }
-  state.energy -= 1;
-  state.energyAt = Date.now();
+  applyEnergyRefill();
+  const lowEnergy = state.energy <= 0;
+  if (!lowEnergy) {
+    if (state.energy >= MAX_ENERGY) state.energyAt = Date.now();
+    state.energy -= 1;
+  }
   state.digs += 1;
   state.daily.digs += 1;
   state.crystalHp -= 1;
@@ -326,14 +347,14 @@ function strikeMine() {
   const mine = $("#dig");
   mine.classList.remove("hit"); void mine.offsetWidth; mine.classList.add("hit");
   if (state.crystalHp > 0) {
-    $("#dig-result").textContent = t().crystalHits(state.crystalHp);
+    $("#dig-result").textContent = lowEnergy ? `${t().noEnergy} ${t().crystalHits(state.crystalHp)}` : t().crystalHits(state.crystalHp);
     save(); render();
     return;
   }
   // Crystal breaks: roll ore type, quantity scales with tap power.
   const roll = Math.random();
   const ore = ORE_TYPES.find((o) => roll < o.chance) || ORE_TYPES[0];
-  const qty = (1 + Math.floor(Math.random() * 3)) * tapPower();
+  const qty = lowEnergy ? 1 : (1 + Math.floor(Math.random() * 3)) * tapPower(); // energi 0: bijih kecil saja
   state.ores[ore.key] += qty;
   state.best = Math.max(state.best, qty * ore.rate);
   state.crystalMax = 4 + Math.floor(Math.random() * 4); // next crystal: 4-7 taps
@@ -353,7 +374,6 @@ let lastPointerStrikeAt = 0;
 const digBtn = $("#dig");
 digBtn.addEventListener("pointerdown", (event) => {
   if (!$("#ore-popup").hidden) return;
-  if (state.energy <= 0) { $("#dig-result").textContent = t().noEnergy; return; }
   holdStartedAt = Date.now();
   digBtn.classList.add("winding");
   digBtn.setPointerCapture?.(event.pointerId);
@@ -401,7 +421,15 @@ function renderEpoch() {
   if (timer) timer.textContent = `${hh}:${mm}:${ss}`;
 }
 renderEpoch();
-setInterval(renderEpoch, 1000);
+setInterval(() => {
+  renderEpoch();
+  if (applyEnergyRefill()) { save(); render(); return; }
+  const refillEl = $("#energy-refill");
+  if (refillEl && state.energy < MAX_ENERGY) {
+    const leftMs = Math.max(0, state.energyAt + ENERGY_REFILL_MS - Date.now());
+    refillEl.textContent = t().energyRefill(`${Math.ceil(leftMs / 1000)}d`);
+  }
+}, 1000);
 
 $("#checkin").addEventListener("click", () => {
   if (state.lastCheckin === today()) { $("#checkin-result").textContent = t().alreadyCheckedIn; return; }
@@ -415,7 +443,7 @@ $("#checkin").addEventListener("click", () => {
 });
 
 $("#reset").addEventListener("click", () => {
-  Object.assign(state, { points: 0, usdt: 0, testPi: 5, toolLevel: 0, boxClaimed: false, lastSpin: "", lastSpinAt: 0, pixelLastClaimAt: 0, pixelBoostUntil: 0, daily: { date: today(), digs: 0, spun: false, tasksDone: [] }, energy: MAX_ENERGY, ores: { silver: 0, gold: 0, crystal: 0 }, crystalHp: 5, crystalMax: 5, digs: 0, best: 0, streak: 0, lastCheckin: "", questsDone: [] });
+  Object.assign(state, { points: 0, usdt: 0, testPi: 5, toolLevel: 0, boxClaimed: false, lastSpin: "", lastSpinAt: 0, pixelLastClaimAt: 0, pixelBoostUntil: 0, daily: { date: today(), digs: 0, spun: false, tasksDone: [] }, energy: MAX_ENERGY, ores: { silver: 0, gold: 0, crystal: 0 }, crystalHp: 5, crystalMax: 5, digs: 0, best: 0, streak: 0, lastCheckin: "", questsDone: [], energyAt: Date.now() });
   save(); render();
 });
 

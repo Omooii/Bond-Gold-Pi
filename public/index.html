@@ -55,6 +55,7 @@
       <span>π <b id="testpi">0</b> Test Pi</span>
     </div>
     <div class="energybar"><i id="energy-bar"></i></div>
+    <span id="energy-refill" class="energy-refill" role="status">+1 energi dalam 10d · energi 0 tetap bisa menambang (bijih kecil)</span>
       <!-- pseudo-3D full-height mine scene to bottom of screen: original SVG art, pixel-pickaxe held two-hands -->
       <svg viewBox="0 0 360 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
@@ -73,8 +74,6 @@
           <linearGradient id="gold" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#92400e"/><stop offset=".55" stop-color="#f5c542"/><stop offset="1" stop-color="#fff3c4"/></linearGradient>
           <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8aa3"/><stop offset=".5" stop-color="#3c4a63"/><stop offset="1" stop-color="#16213a"/></linearGradient>
           <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset=".45" stop-color="#aebdd2"/><stop offset="1" stop-color="#5b6b84"/></linearGradient>
-          <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
-          <filter id="soft2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.8"/></filter>
           <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4" stop-opacity=".55"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></linearGradient>
           <linearGradient id="facetShine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".85"/><stop offset=".6" stop-color="#bae6fd" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
           <radialGradient id="crystalGlow" cx="50%" cy="50%"><stop offset="0" stop-color="#e9d5ff" stop-opacity=".9"/><stop offset=".45" stop-color="#a855f7" stop-opacity=".38"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient>
@@ -143,7 +142,7 @@
             <circle cx="96" cy="500" r="5"/><circle cx="112" cy="508" r="3.6"/><circle cx="270" cy="522" r="5"/><circle cx="252" cy="512" r="3.4"/>
             <circle cx="132" cy="466" r="3.2"/><circle cx="238" cy="470" r="3.2"/>
           </g>
-          <ellipse cx="180" cy="502" rx="58" ry="12" fill="#67e8f9" opacity=".14" filter="url(#soft2)"/>
+          <ellipse cx="180" cy="502" rx="58" ry="12" fill="#67e8f9" opacity=".14"/>
           <g stroke="url(#wood)" stroke-linecap="round">
             <path d="M44 560 V108" stroke-width="24"/><path d="M316 560 V108" stroke-width="24"/><path d="M22 108 H338" stroke-width="24"/>
             <path d="M44 214 L124 150 M316 214 L236 150 M44 340 L118 282 M316 340 L242 282 M44 466 L112 416 M316 466 L248 416" stroke-width="14"/>
@@ -175,8 +174,8 @@
           </g>
         </g>
         <g class="p-front">
-          <ellipse cx="140" cy="478" rx="48" ry="11" fill="#000" opacity=".55" filter="url(#soft)"/>
-          <ellipse cx="252" cy="524" rx="64" ry="14" fill="#000" opacity=".6" filter="url(#soft)"/>
+          <ellipse cx="140" cy="478" rx="48" ry="11" fill="#000" opacity=".55"/>
+          <ellipse cx="252" cy="524" rx="64" ry="14" fill="#000" opacity=".6"/>
           <g class="miner" transform="translate(35 37) scale(.82)">
             <path d="M82 372 Q64 408 78 442 L102 432 Q92 402 102 378Z" fill="#7c2d12"/>
             <rect x="76" y="384" width="24" height="36" rx="8" fill="#9a3412"/>
@@ -263,7 +262,7 @@
               <path class="dly2" d="M248 466 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2Z"/>
             </g>
           </g>
-          <g filter="url(#soft2)" opacity=".97">
+          <g opacity=".97">
             <path d="M-8 560 L24 462 L52 560Z" fill="url(#crystalDark)"/>
             <path d="M34 560 L60 496 L82 560Z" fill="url(#crystalGreen)"/>
             <path d="M368 560 L334 452 L306 560Z" fill="url(#crystalDark)"/>
@@ -271,7 +270,7 @@
             <ellipse cx="52" cy="552" rx="42" ry="16" fill="#1c1038"/>
             <ellipse cx="316" cy="554" rx="46" ry="16" fill="#1c1038"/>
           </g>
-          <ellipse class="floor-reflection" cx="252" cy="534" rx="70" ry="10" fill="#c084fc" opacity=".22" filter="url(#soft2)"/>
+          <ellipse class="floor-reflection" cx="252" cy="534" rx="70" ry="10" fill="#c084fc" opacity=".22"/>
           <text id="pow" x="232" y="262" text-anchor="middle" class="pow">POW!</text>
         </g>
         <rect width="360" height="560" fill="url(#vignette)" pointer-events="none"/>

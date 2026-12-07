@@ -280,3 +280,10 @@ main{flex:1;min-height:0;overflow-y:auto;padding:0}
 .lamp-halo,.flame,.beam,.sparkles path,.dust{animation:none}
 .mine.hit .ore,.mine.break .ore{animation:none}
 .pixel-pickaxe{filter:none}
+
+/* Lightweight Pi Browser fix: energy countdown visible; no blur filters,
+   no constant idle repaint. Background stays static; only miner/pickaxe
+   move on wind-up/strike. */
+.energy-refill{position:absolute;top:62px;left:72px;right:10px;z-index:3;text-align:center;font-size:11px;font-weight:800;color:#ffe89a;background:#120a24b8;border-radius:999px;padding:3px 8px;pointer-events:none}
+.miner-upper{animation:none}
+.mine .hud{top:8px}
