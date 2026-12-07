@@ -18,8 +18,8 @@ Prototipe aplikasi kedua Pi Next: game **tap-to-earn gali harta karun** bertema 
 - **Box & alat mining** — box claim pertama dapat gacha alat tap **Bronze Pickaxe**; upgrade Silver/Gold/Diamond bisa buy pakai poin simulasi atau Test Pi testnet lokal, kekuatan tap naik
 - **Check-in harian** — runtutan 7 hari, hadiah poin naik
 - **Loading awal** — animasi logo sedang menggali harta dengan progress bar sampai penuh, lalu masuk game
-- **Login Guest atau Masuk akun Pi** — Guest bisa **main penuh tanpa login Pi** dengan label **Mode Guest** jelas; progres tersimpan lokal dan bisa pindah login Pi kapan saja tanpa kehilangan progres
-- **Profil** — mode akun (Guest/Pi), username + UID Pi setelah login Pi, poin, total galian, temuan terbesar, reset lokal
+- **Masuk akun Pi** — login hanya memakai akun Pi lewat Pi SDK sesuai Pi exclusive authentication; progres tersimpan lokal tanpa kehilangan progres
+- **Profil** — akun Pi, username + UID Pi setelah login Pi, poin, total galian, temuan terbesar, reset lokal
 - **Pengaturan** — bahasa **ID/EN**, tautan **Lisensi**, **Privacy**, **Terms**
 - **Login Pi** — Pi SDK pola AgentPay Wallet di Pi Browser (`sandbox: true` hanya di localhost/Pi Sandbox; mati di frontend terdeploy). Setelah auth, access token diverifikasi server-side lewat `POST /api/auth/verify` (Worker mengecek ke Pi Platform API `/v2/me`); username/UID terverifikasi tampil di Profil, token tidak disimpan/ditampilkan.
 - UI mobile kompak, layar tambang lebar dan tinggi penuh sampai bawah layar, menu Spin/Misi/Alat/Profil di pinggir **kiri** layar supaya area nambang terlihat, tanpa scroll panjang

@@ -212,16 +212,15 @@ main{flex:1;min-height:0;overflow-y:auto;padding:0}
 .wheel span:nth-child(7){--a:270deg}
 .wheel span:nth-child(8){--a:315deg}
 
-/* Guest / Pi login choice */
+/* Pi SDK login */
 [hidden]{display:none!important}
 .top-actions{align-items:center}
 .top-actions .chip,.top-actions .login{padding:9px 11px;font-size:13px;white-space:nowrap}
-#guest[aria-pressed="true"],#profile-guest[aria-pressed="true"]{background:#f5c542;color:#3a2600;border-color:#f5c542}
 #login[aria-pressed="true"],#profile-pi[aria-pressed="true"]{outline:2px solid #fff7e0;outline-offset:2px}
 .login-choice{margin:8px 16px}
 .login-choice h3{margin:0 0 6px}
 .login-choice p{color:#d8c690}
-.login-choice-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.login-choice-row{display:grid;grid-template-columns:1fr;gap:10px}
 .login-choice-row button{padding:14px 8px;font-weight:800;border-radius:999px}
 .account-card p{color:#d8c690}
 @media (max-width:430px){.brand small{display:none}.brand strong{font-size:17px}.coin{width:36px;height:36px}}

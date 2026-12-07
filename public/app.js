@@ -7,11 +7,10 @@
 const STRINGS = {
   id: {
     tagline: "Gali harta · Pi Testnet", login: "Login Pi", loadingDig: "Sedang menggali harta…",
-    loginGuest: "Login Guest", loginPiAccount: "Masuk akun Pi", chooseLogin: "Pilih cara masuk",
-    chooseLoginNote: "Guest bisa main penuh tanpa login Pi. Progres tersimpan lokal di perangkat ini. Bisa pindah login Pi kapan saja.",
-    guestMode: "Mode Guest", guestPlaying: "Mode Guest — main penuh tanpa login Pi. Progres tersimpan lokal.",
-    accountMode: "Mode akun", guestLabel: "Guest", notChosen: "Belum memilih",
-    switchAnytime: "Bisa pindah Login Guest atau Masuk akun Pi kapan saja; progres lokal tetap tersimpan.",
+    loginPiAccount: "Masuk akun Pi", piLoginTitle: "Masuk dengan Pi",
+    piLoginNote: "Login hanya memakai akun Pi lewat Pi SDK. Progres tersimpan lokal di perangkat ini.",
+    accountPi: "Akun Pi",
+    piOnlyNote: "Login hanya memakai akun Pi lewat Pi SDK; progres lokal tetap tersimpan.",
     username: "Username Pi", settings: "Pengaturan", language: "Bahasa", license: "Lisensi", notLoggedIn: "Belum login",
     points: "Poin Bond Gold (simulasi)", energy: "Energi", dig: "GALI!",
     disclaimer: "Poin hanya simulasi dan hiburan. Bukan uang, tidak dijamin bisa ditukar Pi.",
@@ -74,11 +73,10 @@ const STRINGS = {
   },
   en: {
     tagline: "Treasure dig · Pi Testnet", login: "Login Pi", loadingDig: "Digging for treasure…",
-    loginGuest: "Login as Guest", loginPiAccount: "Sign in with Pi", chooseLogin: "Choose how to enter",
-    chooseLoginNote: "Guests can play in full without Pi login. Progress is saved locally on this device. You can switch to Pi login anytime.",
-    guestMode: "Guest mode", guestPlaying: "Guest mode — play in full without Pi login. Progress is saved locally.",
-    accountMode: "Account mode", guestLabel: "Guest", notChosen: "Not chosen yet",
-    switchAnytime: "Switch between Guest and Pi login anytime; local progress stays saved.",
+    loginPiAccount: "Sign in with Pi", piLoginTitle: "Sign in with Pi",
+    piLoginNote: "Sign-in uses your Pi account through the Pi SDK only. Progress is saved locally on this device.",
+    accountPi: "Pi account",
+    piOnlyNote: "Sign-in uses your Pi account through the Pi SDK only; local progress stays saved.",
     username: "Pi username", settings: "Settings", language: "Language", license: "License", notLoggedIn: "Not logged in",
     points: "Bond Gold points (simulation)", energy: "Energy", dig: "DIG!",
     disclaimer: "Points are simulation and entertainment only. Not money, not guaranteed convertible to Pi.",
@@ -152,7 +150,7 @@ function load() {
   } catch { return {}; }
 }
 const state = Object.assign(
-  { points: 0, usdt: 0, testPi: 5, toolLevel: 0, boxClaimed: false, lastSpin: "", lastSpinAt: 0, pixelLastClaimAt: 0, pixelBoostUntil: 0, daily: { date: "", digs: 0, spun: false, tasksDone: [] }, energy: MAX_ENERGY, ores: { silver: 0, gold: 0, crystal: 0 }, crystalHp: 5, crystalMax: 5, digs: 0, best: 0, streak: 0, lastCheckin: "", questsDone: [], lang: "id", energyAt: Date.now(), username: "", uid: "", authMode: "" },
+  { points: 0, usdt: 0, testPi: 5, toolLevel: 0, boxClaimed: false, lastSpin: "", lastSpinAt: 0, pixelLastClaimAt: 0, pixelBoostUntil: 0, daily: { date: "", digs: 0, spun: false, tasksDone: [] }, energy: MAX_ENERGY, ores: { silver: 0, gold: 0, crystal: 0 }, crystalHp: 5, crystalMax: 5, digs: 0, best: 0, streak: 0, lastCheckin: "", questsDone: [], lang: "id", energyAt: Date.now(), username: "", uid: "" },
   load()
 );
 // Energy refills +1 every 10 seconds. Keep the remainder so the
@@ -168,11 +166,9 @@ function applyEnergyRefill(now = Date.now()) {
   return true;
 }
 applyEnergyRefill();
-// Existing Pi players keep their identity; everyone else starts unchosen
-// and may pick Guest (full play, local progress) or Pi login anytime.
-if (state.authMode !== "guest" && state.authMode !== "pi") {
-  state.authMode = state.username || state.uid ? "pi" : "";
-}
+// Pi SDK is the only sign-in method. Drop any legacy login-mode field
+// while preserving local progress and any verified Pi identity.
+delete state.authMode;
 function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
 const t = () => STRINGS[state.lang] || STRINGS.id;
 const $ = (s) => document.querySelector(s);
@@ -253,17 +249,13 @@ function render() {
   });
   $("#lang").textContent = state.lang === "id" ? "EN" : "ID";
   $("#language-select").value = state.lang;
-  const isGuest = state.authMode === "guest";
-  const isPi = state.authMode === "pi";
-  $("#profile-mode").textContent = isGuest ? t().guestMode : isPi ? t().loginPiAccount : t().notChosen;
-  $("#profile-username").textContent = isPi ? state.username || t().notLoggedIn : isGuest ? t().guestLabel : t().notLoggedIn;
+  const isPi = Boolean(state.username || state.uid);
+  $("#profile-username").textContent = isPi ? state.username || t().notLoggedIn : t().notLoggedIn;
   $("#profile-uid").textContent = isPi ? state.uid || "—" : "—";
   $("#login").textContent = isPi && state.username ? state.username : t().loginPiAccount;
   $("#login").setAttribute("aria-pressed", String(isPi));
-  $("#guest").setAttribute("aria-pressed", String(isGuest));
-  $("#profile-guest").setAttribute("aria-pressed", String(isGuest));
   $("#profile-pi").setAttribute("aria-pressed", String(isPi));
-  $("#login-choice").hidden = isGuest || isPi;
+  $("#login-choice").hidden = isPi;
   $("#points").textContent = state.points.toLocaleString();
   $("#testpi").textContent = fmt(state.testPi);
   const toolName = t().tools[state.toolLevel] || t().tools[0];
@@ -577,16 +569,8 @@ if (window.Pi) {
   window.Pi.init({ version: "2.0", sandbox: inSandbox });
 }
 function renderAuthStatus() {
-  if (state.authMode === "guest") authStatus.textContent = t().guestPlaying;
-  else if (state.authMode === "pi") authStatus.textContent = t().loginOk(state.username || state.uid || "Pi");
-  else authStatus.textContent = window.Pi ? t().chooseLoginNote : `${t().chooseLoginNote} ${t().sdkMissing}`;
-}
-function loginGuest() {
-  // Guest plays the full game with no Pi login; progress stays in the
-  // same local state, so switching to Pi later keeps everything.
-  state.authMode = "guest";
-  save(); render();
-  authStatus.textContent = t().guestPlaying;
+  if (state.username || state.uid) authStatus.textContent = t().loginOk(state.username || state.uid || "Pi");
+  else authStatus.textContent = window.Pi ? t().piLoginNote : `${t().piLoginNote} ${t().sdkMissing}`;
 }
 async function loginPi() {
   if (!window.Pi) { authStatus.textContent = t().sdkMissing; return; }
@@ -611,7 +595,6 @@ async function loginPi() {
     // Server-verified identity wins over the SDK payload.
     state.username = verified.username || auth.user?.username || "";
     state.uid = verified.uid || auth.user?.uid || "";
-    state.authMode = "pi";
     save(); render();
     authStatus.textContent = t().loginOk(state.username || state.uid || "Pi");
   } catch (error) {
@@ -621,9 +604,6 @@ async function loginPi() {
 $("#login").addEventListener("click", loginPi);
 $("#choose-pi").addEventListener("click", loginPi);
 $("#profile-pi").addEventListener("click", loginPi);
-$("#guest").addEventListener("click", loginGuest);
-$("#choose-guest").addEventListener("click", loginGuest);
-$("#profile-guest").addEventListener("click", loginGuest);
 renderAuthStatus();
 
 save();
