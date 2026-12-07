@@ -30,10 +30,20 @@
   <div class="brand"><span class="coin">π</span><div><strong>Bond Gold</strong><small data-i18n="tagline">Gali harta · Pi Testnet</small></div></div>
   <div class="top-actions">
     <button id="lang" class="chip" type="button">EN</button>
-    <button id="login" class="login" type="button" data-i18n="login">Login Pi</button>
+    <button id="guest" class="chip" type="button" data-i18n="loginGuest" aria-pressed="false">Login Guest</button>
+    <button id="login" class="login" type="button" data-i18n="loginPiAccount">Masuk akun Pi</button>
   </div>
 </header>
 <p id="auth-status" class="auth" role="status"></p>
+<section id="login-choice" class="login-choice card" aria-labelledby="login-choice-title">
+  <h3 id="login-choice-title" data-i18n="chooseLogin">Pilih cara masuk</h3>
+  <p data-i18n="chooseLoginNote">Guest bisa main penuh tanpa login Pi. Progres tersimpan lokal di perangkat ini. Bisa pindah login Pi kapan saja.</p>
+  <div class="login-choice-row">
+    <button id="choose-guest" class="ghost" type="button" data-i18n="loginGuest">Login Guest</button>
+    <button id="choose-pi" class="login" type="button" data-i18n="loginPiAccount">Masuk akun Pi</button>
+  </div>
+  <p class="disclaimer" data-i18n="disclaimer">Poin hanya simulasi dan hiburan. Bukan uang, tidak dijamin bisa ditukar Pi.</p>
+</section>
 
 <main>
   <section class="panel active" id="panel-dig">
@@ -326,7 +336,16 @@
 
   <section class="panel" id="panel-profile">
     <h2 data-i18n="profileTitle">Profil</h2>
+    <div class="card account-card">
+      <h3 data-i18n="accountMode">Mode akun</h3>
+      <p id="profile-auth-note" data-i18n="switchAnytime">Bisa pindah Login Guest atau Masuk akun Pi kapan saja; progres lokal tetap tersimpan.</p>
+      <div class="login-choice-row">
+        <button id="profile-guest" class="ghost" type="button" data-i18n="loginGuest" aria-pressed="false">Login Guest</button>
+        <button id="profile-pi" class="login" type="button" data-i18n="loginPiAccount" aria-pressed="false">Masuk akun Pi</button>
+      </div>
+    </div>
     <dl>
+      <dt data-i18n="accountMode">Mode akun</dt><dd id="profile-mode">—</dd>
       <dt data-i18n="username">Username Pi</dt><dd id="profile-username">—</dd>
       <dt>UID Pi</dt><dd id="profile-uid">—</dd>
       <dt data-i18n="points">Poin Bond Gold (simulasi)</dt><dd id="profile-points">0 BG</dd>

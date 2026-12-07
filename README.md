@@ -18,7 +18,8 @@ Prototipe aplikasi kedua Pi Next: game **tap-to-earn gali harta karun** bertema 
 - **Box & alat mining** — box claim pertama dapat gacha alat tap **Bronze Pickaxe**; upgrade Silver/Gold/Diamond bisa buy pakai poin simulasi atau Test Pi testnet lokal, kekuatan tap naik
 - **Check-in harian** — runtutan 7 hari, hadiah poin naik
 - **Loading awal** — animasi logo sedang menggali harta dengan progress bar sampai penuh, lalu masuk game
-- **Profil** — username + UID Pi setelah login, poin, total galian, temuan terbesar, reset lokal
+- **Login Guest atau Masuk akun Pi** — Guest bisa **main penuh tanpa login Pi** dengan label **Mode Guest** jelas; progres tersimpan lokal dan bisa pindah login Pi kapan saja tanpa kehilangan progres
+- **Profil** — mode akun (Guest/Pi), username + UID Pi setelah login Pi, poin, total galian, temuan terbesar, reset lokal
 - **Pengaturan** — bahasa **ID/EN**, tautan **Lisensi**, **Privacy**, **Terms**
 - **Login Pi** — Pi SDK pola AgentPay Wallet di Pi Browser (`sandbox: true` hanya di localhost/Pi Sandbox; mati di frontend terdeploy). Setelah auth, access token diverifikasi server-side lewat `POST /api/auth/verify` (Worker mengecek ke Pi Platform API `/v2/me`); username/UID terverifikasi tampil di Profil, token tidak disimpan/ditampilkan.
 - UI mobile kompak, layar tambang lebar dan tinggi penuh sampai bawah layar, menu Spin/Misi/Alat/Profil di pinggir **kiri** layar supaya area nambang terlihat, tanpa scroll panjang
@@ -36,7 +37,7 @@ npm test      # cek file + sintaks JS + disclaimer
 - Live di Cloudflare Workers: https://bond-gold-pi.art33759.workers.dev/ (`wrangler.toml`: Worker `bond-gold-pi`, aset `./public`, `run_worker_first = true` supaya `/api/auth/verify` dan `/health` ditangani Worker)
 - Alternatif Cloudflare Pages: Framework preset **None**, build command kosong, output directory `public`.
 - Target domain rencana: `app.bondgold.dev` — **belum dibeli/didaftarkan**, perlu DNS sendiri sebelum custom domain dipasang.
-- Setelah deploy: daftarkan app di Pi Developers (Staging/Testnet), isi frontend URL, lalu verifikasi domain seperti AgentPay Wallet. File `validation-key.txt` Bond Gold **belum ada** — isinya hanya dari portal Pi saat portal memintanya (langkah Tatang); jangan mengarang isinya.
+- Setelah deploy: daftarkan app di Pi Developers (Staging/Testnet), isi frontend URL, lalu verifikasi domain seperti AgentPay Wallet. File `validation-key.txt` Bond Gold sudah terpasang dari portal Pi untuk verifikasi domain.
 
 ## Struktur
 
