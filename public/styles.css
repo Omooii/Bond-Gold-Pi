@@ -260,3 +260,8 @@ main{flex:1;min-height:0;overflow-y:auto;padding:0}
   .mine.hit .hit-burst circle{animation:none;opacity:0}
   .mine .p-back,.mine .p-mid,.mine .p-front{will-change:auto}
 }
+
+
+/* Smaller miner + richer gold/ruby/crystal material (static facets, light) */
+.gold-nuggets path,.ruby-shards path{stroke:rgba(69,26,3,.35);stroke-width:.8}
+.crystal-facets{pointer-events:none}

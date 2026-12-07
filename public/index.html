@@ -78,6 +78,8 @@
           <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4" stop-opacity=".55"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></linearGradient>
           <linearGradient id="facetShine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".85"/><stop offset=".6" stop-color="#bae6fd" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
           <radialGradient id="crystalGlow" cx="50%" cy="50%"><stop offset="0" stop-color="#e9d5ff" stop-opacity=".9"/><stop offset=".45" stop-color="#a855f7" stop-opacity=".38"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient>
+          <linearGradient id="goldFacet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7cc"/><stop offset=".35" stop-color="#f5c542"/><stop offset=".62" stop-color="#b8860b"/><stop offset=".82" stop-color="#fbbf24"/><stop offset="1" stop-color="#92400e"/></linearGradient>
+          <linearGradient id="ruby" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7f1d1d"/><stop offset=".45" stop-color="#e11d48"/><stop offset=".78" stop-color="#fda4af"/><stop offset="1" stop-color="#fff1f2"/></linearGradient>
           <clipPath id="crystalClip"><path d="M202 512 L228 420 L252 512Z"/><path d="M234 512 L264 398 L288 512Z"/><path d="M268 512 L294 444 L310 512Z"/></clipPath>
         </defs>
         <rect width="360" height="560" fill="url(#glow)"/>
@@ -178,9 +180,9 @@
           </g>
         </g>
         <g class="p-front">
-          <ellipse cx="128" cy="536" rx="58" ry="13" fill="#000" opacity=".55" filter="url(#soft)"/>
+          <ellipse cx="140" cy="478" rx="48" ry="11" fill="#000" opacity=".55" filter="url(#soft)"/>
           <ellipse cx="252" cy="524" rx="64" ry="14" fill="#000" opacity=".6" filter="url(#soft)"/>
-          <g class="miner" transform="translate(20 -26) scale(.94)">
+          <g class="miner" transform="translate(35 37) scale(.82)">
             <path d="M82 372 Q64 408 78 442 L102 432 Q92 402 102 378Z" fill="#7c2d12"/>
             <rect x="76" y="384" width="24" height="36" rx="8" fill="#9a3412"/>
             <rect x="82" y="394" width="12" height="12" rx="3" fill="#f5c542"/>
@@ -239,7 +241,23 @@
             <ellipse class="crystal-aura" cx="256" cy="462" rx="76" ry="72" fill="url(#crystalGlow)"/>
             <g clip-path="url(#crystalClip)"><rect class="facet-sweep" x="176" y="386" width="52" height="140" fill="url(#facetShine)" transform="rotate(18 202 456)"/></g>
             <g stroke="#ffffff" stroke-width="1.6" opacity=".55" fill="none"><path d="M228 420 L240 512 M264 398 L262 512 M294 444 L292 512"/></g>
-            <g fill="url(#gold)"><circle cx="222" cy="516" r="5"/><circle cx="282" cy="522" r="4.4"/><circle cx="252" cy="528" r="3.6"/></g>
+            <g class="crystal-facets" opacity=".8">
+              <path d="M228 420 L240 470 L228 512 L214 468Z" fill="#ffffff" opacity=".28"/>
+              <path d="M264 398 L276 458 L262 512 L250 452Z" fill="#bae6fd" opacity=".34"/>
+              <path d="M264 398 L288 512 L276 458Z" fill="#7c3aed" opacity=".3"/>
+              <path d="M294 444 L302 480 L294 512 L286 478Z" fill="#ffffff" opacity=".3"/>
+              <path d="M228 420 L252 512 L240 470Z" fill="#5b21b6" opacity=".32"/>
+            </g>
+            <g class="gold-nuggets">
+              <path d="M208 522 L220 508 L234 514 L230 528 L214 530Z" fill="url(#goldFacet)"/><path d="M220 508 L234 514 L222 520Z" fill="#fff7cc" opacity=".85"/>
+              <path d="M268 528 L280 514 L294 520 L290 532 L274 534Z" fill="url(#goldFacet)"/><path d="M280 514 L294 520 L282 526Z" fill="#fff7cc" opacity=".8"/>
+              <path d="M240 532 L250 522 L260 528 L256 538 L244 538Z" fill="url(#goldFacet)"/><path d="M250 522 L260 528 L250 532Z" fill="#fff7cc" opacity=".75"/>
+              <circle cx="224" cy="514" r="1.8" fill="#ffffff"/><circle cx="284" cy="520" r="1.5" fill="#ffffff"/>
+            </g>
+            <g class="ruby-shards">
+              <path d="M196 528 L206 506 L216 528 L206 536Z" fill="url(#ruby)"/><path d="M206 506 L216 528 L206 536Z" fill="#fff1f2" opacity=".55"/>
+              <path d="M296 530 L304 512 L312 530 L304 537Z" fill="url(#ruby)"/><path d="M304 512 L312 530 L304 537Z" fill="#fff1f2" opacity=".5"/>
+            </g>
             <g id="crystal-cracks" class="crystal-cracks" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round">
               <path class="crack crack-1" d="M264 408 L254 448 L268 478 L256 510"/>
               <path class="crack crack-2" d="M254 448 L228 462 M268 478 L294 462 M228 430 L244 456"/>
