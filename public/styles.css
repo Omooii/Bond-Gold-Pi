@@ -225,3 +225,38 @@ main{flex:1;min-height:0;overflow-y:auto;padding:0}
 .login-choice-row button{padding:14px 8px;font-weight:800;border-radius:999px}
 .account-card p{color:#d8c690}
 @media (max-width:430px){.brand small{display:none}.brand strong{font-size:17px}.coin{width:36px;height:36px}}
+
+
+/* Realistic-feel 3D upgrade, lightweight: transform/opacity only, no canvas,
+   no extra assets. Depth parallax + god rays + crystal refraction shine +
+   hit particles. Honest label: pseudo-3D web art, not PS5 graphics. */
+.mine svg{transform:translateZ(0)}
+.mine .p-back,.mine .p-mid,.mine .p-front{will-change:transform}
+.god-rays{opacity:.5;animation:rays-breathe 5s ease-in-out infinite alternate;pointer-events:none}
+@keyframes rays-breathe{from{opacity:.32}to{opacity:.58}}
+.crystal-aura{transform-origin:center;transform-box:fill-box;animation:aura-pulse 2.6s ease-in-out infinite alternate}
+@keyframes aura-pulse{from{opacity:.55;transform:scale(.94)}to{opacity:.95;transform:scale(1.06)}}
+.facet-sweep{animation:facet-sweep 3.8s ease-in-out infinite}
+@keyframes facet-sweep{0%,55%{transform:translateX(-70px) rotate(18deg);opacity:0}70%{opacity:.9}100%{transform:translateX(150px) rotate(18deg);opacity:0}}
+.floor-reflection{animation:reflection-shimmer 3s ease-in-out infinite alternate}
+@keyframes reflection-shimmer{from{opacity:.14}to{opacity:.3}}
+.hit-burst circle{fill:#fde68a;opacity:0;transform-box:fill-box;transform-origin:center}
+.hit-burst circle:nth-child(2n){fill:#e9d5ff}
+.mine.hit .hit-burst circle{animation:burst .45s ease-out}
+.mine.hit .hit-burst circle:nth-child(1){--bx:-46px;--by:-38px}
+.mine.hit .hit-burst circle:nth-child(2){--bx:42px;--by:-44px}
+.mine.hit .hit-burst circle:nth-child(3){--bx:-58px;--by:6px}
+.mine.hit .hit-burst circle:nth-child(4){--bx:58px;--by:2px}
+.mine.hit .hit-burst circle:nth-child(5){--bx:-30px;--by:-62px}
+.mine.hit .hit-burst circle:nth-child(6){--bx:26px;--by:-66px}
+.mine.hit .hit-burst circle:nth-child(7){--bx:-52px;--by:34px}
+.mine.hit .hit-burst circle:nth-child(8){--bx:52px;--by:36px}
+@keyframes burst{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--bx),var(--by)) scale(.35)}}
+.miner-upper{animation-timing-function:cubic-bezier(.45,.05,.55,.95)}
+.mine.hit .ore{animation:oreshake .35s cubic-bezier(.36,.07,.19,.97)}
+@media (prefers-reduced-motion:reduce){
+  .god-rays,.crystal-aura,.facet-sweep,.floor-reflection{animation:none}
+  .facet-sweep{opacity:0}
+  .mine.hit .hit-burst circle{animation:none;opacity:0}
+  .mine .p-back,.mine .p-mid,.mine .p-front{will-change:auto}
+}
