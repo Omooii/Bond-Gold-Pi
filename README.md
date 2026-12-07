@@ -36,7 +36,7 @@ npm test      # cek file + sintaks JS + disclaimer
 - Live di Cloudflare Workers: https://bond-gold-pi.art33759.workers.dev/ (`wrangler.toml`: Worker `bond-gold-pi`, aset `./public`, `run_worker_first = true` supaya `/api/auth/verify` dan `/health` ditangani Worker)
 - Alternatif Cloudflare Pages: Framework preset **None**, build command kosong, output directory `public`.
 - Target domain rencana: `app.bondgold.dev` — **belum dibeli/didaftarkan**, perlu DNS sendiri sebelum custom domain dipasang.
-- Setelah deploy: daftarkan app di Pi Developers (Staging/Testnet), isi frontend URL, lalu verifikasi domain (`validation-key.txt`) seperti AgentPay Wallet.
+- Setelah deploy: daftarkan app di Pi Developers (Staging/Testnet), isi frontend URL, lalu verifikasi domain seperti AgentPay Wallet. File `validation-key.txt` Bond Gold **belum ada** — isinya hanya dari portal Pi saat portal memintanya (langkah Tatang); jangan mengarang isinya.
 
 ## Struktur
 
