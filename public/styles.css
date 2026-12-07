@@ -134,3 +134,20 @@ main{padding:8px 0}
 .dust.dly1{animation-delay:.8s}.dust.dly2{animation-delay:1.6s}.dust.dly3{animation-delay:2.3s}
 @keyframes dustfloat{from{transform:translateY(4px);opacity:.35}to{transform:translateY(-7px);opacity:.95}}
 @media (prefers-reduced-motion:reduce){.lamp-halo,.flame,.beam,.sparkles path,.dust{animation:none}.mine .p-back,.mine .p-mid,.mine .p-front{transform:none;transition:none}}
+
+/* Full-height mine scene to bottom of screen, no empty space below */
+html,body{height:100%}
+body{height:100dvh;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:0;overflow:hidden}
+.topbar,.auth{flex:none}
+main{flex:1;min-height:0;overflow-y:auto;padding:0}
+.panel{padding:0 16px 20px}
+#panel-dig{height:100%;padding:0;position:relative}
+.mine{height:100%;width:100%}
+.mine svg{width:100%;height:100%;max-height:none}
+.mine-caption{bottom:104px}
+.tool-chip{bottom:76px}
+#panel-dig .result{position:absolute;left:16px;right:76px;bottom:52px;margin:0;padding:4px 10px;background:#120a24b8;border-radius:999px;pointer-events:none}
+#panel-dig .disclaimer{position:absolute;left:16px;right:76px;bottom:10px;margin:0;padding:3px 8px;background:#120a24a8;border-radius:12px;font-size:11px;pointer-events:none}
+.pixel-pickaxe{shape-rendering:crispEdges;filter:drop-shadow(0 4px 5px rgba(0,0,0,.55))}
+.mine.hit .miner-pick{transform-origin:224px 392px}
+@media (max-height:640px){.hud span{font-size:11px;padding:6px 2px}.mine-caption{bottom:108px;font-size:12px}}
