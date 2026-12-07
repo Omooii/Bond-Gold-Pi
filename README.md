@@ -2,7 +2,12 @@
 
 Prototipe aplikasi kedua Pi Next: game **tap-to-earn gali harta karun** bertema Bond Gold.
 
-> **Disclaimer:** Poin Bond Gold (BG) hanya **simulasi dan hiburan**. Bukan uang, bukan token, dan **tidak dijamin bisa ditukar Pi** atau aset apa pun. Jangan kirim Pi/aset asli ke aplikasi ini.
+**Demo live:** https://bond-gold-pi.art33759.workers.dev/
+
+**Video demo:** https://youtube.com/shorts/uzjL_9FPeas
+(AgentPay Wallet + Bond Gold, Pi Testnet)
+
+> **Disclaimer:** Testnet/simulation only — no real funds. Poin Bond Gold (BG) hanya **simulasi dan hiburan**. Bukan uang, bukan token, dan **tidak dijamin bisa ditukar Pi** atau aset apa pun. Jangan kirim Pi/aset asli ke aplikasi ini.
 
 ## Fitur
 
@@ -26,10 +31,11 @@ npm run dev   # http://localhost:3001
 npm test      # cek file + sintaks JS + disclaimer
 ```
 
-## Deploy (Cloudflare Pages)
+## Deploy
 
-- Framework preset: **None**, build command: kosong, output directory: `public`
-- Target domain rencana: `app.bondgold.dev` — **belum dibeli/didaftarkan**, perlu DNS Tatang sendiri sebelum custom domain dipasang. Sementara bisa pakai subdomain `*.pages.dev`.
+- Live di Cloudflare Workers: https://bond-gold-pi.art33759.workers.dev/
+- Alternatif Cloudflare Pages: Framework preset **None**, build command kosong, output directory `public`.
+- Target domain rencana: `app.bondgold.dev` — **belum dibeli/didaftarkan**, perlu DNS sendiri sebelum custom domain dipasang.
 - Setelah deploy: daftarkan app di Pi Developers (Staging/Testnet), isi frontend URL, lalu verifikasi domain (`validation-key.txt`) seperti AgentPay Wallet.
 
 ## Struktur
