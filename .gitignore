@@ -1,4 +1,6 @@
 node_modules/
-.pi-onboard.json
-PLAN.md
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
 *.log

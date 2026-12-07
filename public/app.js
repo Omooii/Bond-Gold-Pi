@@ -29,6 +29,7 @@ const STRINGS = {
     asking: "Meminta persetujuan Pi…",
     loginOk: (u) => `Login Pi sebagai ${u} (testnet).`,
     loginFail: (m) => `Login dibatalkan atau gagal: ${m}`,
+    tokenInvalid: "Token Pi tidak valid.",
     day: "Hari",
     tapMine: "Tekan tahan ancang-ancang, lepas menghantam!", tool: "Alat", dailyTasks: "Tugas harian",
     dailyLogin: "Login harian", boxTool: "Box & Alat", navTool: "Alat",
@@ -85,6 +86,7 @@ const STRINGS = {
     asking: "Asking Pi approval…",
     loginOk: (u) => `Logged in with Pi as ${u} (testnet).`,
     loginFail: (m) => `Login cancelled or failed: ${m}`,
+    tokenInvalid: "Pi token is not valid.",
     day: "Day",
     tapMine: "Hold to wind up, release to strike!", tool: "Tool", dailyTasks: "Daily tasks",
     dailyLogin: "Daily login", boxTool: "Box & Tool", navTool: "Tool",
@@ -499,7 +501,7 @@ document.querySelectorAll("[data-goto]").forEach((btn) =>
   btn.addEventListener("click", () => gotoPanel(btn.dataset.goto))
 );
 
-// Pi login placeholder, same pattern as AgentPay Wallet:
+// Pi login, same pattern as AgentPay Wallet:
 // sandbox:true only on localhost / Pi Sandbox, off on deployed frontend.
 const inSandbox =
   location.hostname === "localhost" ||
@@ -519,10 +521,21 @@ $("#login").addEventListener("click", async () => {
       window.Pi.authenticate(["username"], () => {}),
       new Promise((_, reject) => setTimeout(() => reject(new Error("timeout 30s")), 30000)),
     ]);
-    // Prototype only: no backend verification yet. Before real use, verify
-    // auth.accessToken server-side against Pi API like AgentPay does.
-    state.username = auth.user?.username || "";
-    state.uid = auth.user?.uid || "";
+    // Verify the access token server-side (Worker checks it against the
+    // Pi Platform API /me endpoint). The token is sent once for this
+    // check and is never stored or displayed.
+    const verifyRes = await fetch("/api/auth/verify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ accessToken: auth.accessToken }),
+    });
+    if (verifyRes.status === 401) throw new Error(t().tokenInvalid);
+    if (!verifyRes.ok) throw new Error(`verify ${verifyRes.status}`);
+    const verified = await verifyRes.json();
+    if (!verified.authenticated) throw new Error(t().tokenInvalid);
+    // Server-verified identity wins over the SDK payload.
+    state.username = verified.username || auth.user?.username || "";
+    state.uid = verified.uid || auth.user?.uid || "";
     save(); render();
     authStatus.textContent = t().loginOk(state.username || state.uid || "Pi");
   } catch (error) {

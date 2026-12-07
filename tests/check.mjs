@@ -5,20 +5,27 @@ const root = new URL("..", import.meta.url).pathname;
 const required = [
   "public/index.html", "public/app.js", "public/styles.css",
   "public/privacy.html", "public/terms.html", "public/license.html", "public/_headers", "README.md",
+  "LICENSE", "wrangler.toml", "worker/src/index.js", "worker/test/worker.test.js",
 ];
 let failed = 0;
 for (const f of required) {
   if (!existsSync(root + f)) { console.error("MISSING", f); failed++; }
 }
 execFileSync("node", ["--check", root + "public/app.js"]);
+execFileSync("node", ["--check", root + "worker/src/index.js"]);
 const html = readFileSync(root + "public/index.html", "utf8");
 const js = readFileSync(root + "public/app.js", "utf8");
 const css = readFileSync(root + "public/styles.css", "utf8");
-for (const needle of ["tidak dijamin bisa ditukar Pi", "sdk.minepi.com", "panel-dig", "panel-quest", "panel-spin", "panel-tool", "Tekan tahan ancang-ancang, lepas menghantam", "Box claim pertama", "Bronze Pickaxe", "USDT testnet", "bukan hadiah asli", "loading-fill", "Sedang menggali harta", "profile-username", "language-select", "license.html", "privacy.html", "terms.html", "side-menu", "cooldown 24 jam", "Paket Pixel", "cooldown 6 jam", "SPIN_COOLDOWN_MS", "PIXEL_COOLDOWN_MS", "preserveAspectRatio", "pseudo-3D", "p-front", "lamp-halo", "sparkles", "pointermove", "360 560", "pixel-pickaxe", "two-hands", "full-height mine scene", "POW!", "CRACK!", "BANG!", "SMASH!", "Bijih diperoleh", "Tukarkan", "Epoch", "ore-popup", "crystal-cracks", "exchange-ore", "epoch-timer", "miner-upper", "side-menu-left", "winding", "pointerdown", "pointerup", "charge-bar"]) {
-  if (!html.includes(needle) && !js.includes(needle) && !css.includes(needle)) { console.error("MISSING TEXT", needle); failed++; }
+const worker = readFileSync(root + "worker/src/index.js", "utf8");
+const wrangler = readFileSync(root + "wrangler.toml", "utf8");
+const license = readFileSync(root + "LICENSE", "utf8");
+for (const needle of ["tidak dijamin bisa ditukar Pi", "sdk.minepi.com", "panel-dig", "panel-quest", "panel-spin", "panel-tool", "Tekan tahan ancang-ancang, lepas menghantam", "Box claim pertama", "Bronze Pickaxe", "USDT testnet", "bukan hadiah asli", "loading-fill", "Sedang menggali harta", "profile-username", "language-select", "license.html", "privacy.html", "terms.html", "side-menu", "cooldown 24 jam", "Paket Pixel", "cooldown 6 jam", "SPIN_COOLDOWN_MS", "PIXEL_COOLDOWN_MS", "preserveAspectRatio", "pseudo-3D", "p-front", "lamp-halo", "sparkles", "pointermove", "360 560", "pixel-pickaxe", "two-hands", "full-height mine scene", "POW!", "CRACK!", "BANG!", "SMASH!", "Bijih diperoleh", "Tukarkan", "Epoch", "ore-popup", "crystal-cracks", "exchange-ore", "epoch-timer", "miner-upper", "side-menu-left", "winding", "pointerdown", "pointerup", "charge-bar", "/api/auth/verify", "accessToken", "Token Pi tidak valid", "api.minepi.com/v2/me", "payments_enabled", "run_worker_first", "bond-gold-pi", "Copyright (c) 2026 Tatang Agus Rudiansyah", "MIT License", ".wheel span:nth-child(8)"]) {
+  if (!html.includes(needle) && !js.includes(needle) && !css.includes(needle) && !worker.includes(needle) && !wrangler.includes(needle) && !license.includes(needle)) { console.error("MISSING TEXT", needle); failed++; }
 }
 if (/private.?key|seed phrase.*=|api[_-]?key\s*=\s*["'][^"']+/i.test(js)) {
   console.error("SECRET-LIKE CONTENT"); failed++;
 }
+if (html.includes('style="--a:')) { console.error("INLINE WHEEL ANGLE"); failed++; }
+if (/localStorage[^;]*accessToken|state\.accessToken/.test(js)) { console.error("TOKEN STORED"); failed++; }
 if (failed) process.exit(1);
 console.log("Bond Gold checks OK:", required.length, "files, JS syntax valid, disclaimer present.");

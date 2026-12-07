@@ -201,3 +201,13 @@ main{flex:1;min-height:0;overflow-y:auto;padding:0}
 .mine.winding .charge-bar{opacity:1}
 .mine.winding .charge-bar i{width:100%;transition:width .45s linear}
 @media (prefers-reduced-motion:reduce){.miner-upper{animation:none;transition:none}.mine.hit .miner-upper,.mine.hit.charged .miner-upper{animation:none}.mine.winding .miner-upper,.mine.winding .miner-pick{transform:none}}
+
+/* Spin wheel label angles (moved out of inline styles) */
+.wheel span:nth-child(1){--a:0deg}
+.wheel span:nth-child(2){--a:45deg}
+.wheel span:nth-child(3){--a:90deg}
+.wheel span:nth-child(4){--a:135deg}
+.wheel span:nth-child(5){--a:180deg}
+.wheel span:nth-child(6){--a:225deg}
+.wheel span:nth-child(7){--a:270deg}
+.wheel span:nth-child(8){--a:315deg}

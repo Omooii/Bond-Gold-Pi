@@ -20,7 +20,7 @@ Prototipe aplikasi kedua Pi Next: game **tap-to-earn gali harta karun** bertema 
 - **Loading awal** — animasi logo sedang menggali harta dengan progress bar sampai penuh, lalu masuk game
 - **Profil** — username + UID Pi setelah login, poin, total galian, temuan terbesar, reset lokal
 - **Pengaturan** — bahasa **ID/EN**, tautan **Lisensi**, **Privacy**, **Terms**
-- **Login Pi** — Pi SDK pola AgentPay Wallet di Pi Browser (`sandbox: true` hanya di localhost/Pi Sandbox; mati di frontend terdeploy). Username tampil di Profil. Belum ada verifikasi token server-side.
+- **Login Pi** — Pi SDK pola AgentPay Wallet di Pi Browser (`sandbox: true` hanya di localhost/Pi Sandbox; mati di frontend terdeploy). Setelah auth, access token diverifikasi server-side lewat `POST /api/auth/verify` (Worker mengecek ke Pi Platform API `/v2/me`); username/UID terverifikasi tampil di Profil, token tidak disimpan/ditampilkan.
 - UI mobile kompak, layar tambang lebar dan tinggi penuh sampai bawah layar, menu Spin/Misi/Alat/Profil di pinggir **kiri** layar supaya area nambang terlihat, tanpa scroll panjang
 - State permainan lokal di `localStorage` browser
 
@@ -33,7 +33,7 @@ npm test      # cek file + sintaks JS + disclaimer
 
 ## Deploy
 
-- Live di Cloudflare Workers: https://bond-gold-pi.art33759.workers.dev/
+- Live di Cloudflare Workers: https://bond-gold-pi.art33759.workers.dev/ (`wrangler.toml`: Worker `bond-gold-pi`, aset `./public`, `run_worker_first = true` supaya `/api/auth/verify` dan `/health` ditangani Worker)
 - Alternatif Cloudflare Pages: Framework preset **None**, build command kosong, output directory `public`.
 - Target domain rencana: `app.bondgold.dev` — **belum dibeli/didaftarkan**, perlu DNS sendiri sebelum custom domain dipasang.
 - Setelah deploy: daftarkan app di Pi Developers (Staging/Testnet), isi frontend URL, lalu verifikasi domain (`validation-key.txt`) seperti AgentPay Wallet.
@@ -42,14 +42,18 @@ npm test      # cek file + sintaks JS + disclaimer
 
 ```
 public/index.html   UI tambang + panel Gali/Tugas/Spin/Alat/Profil
-public/app.js       logika game + login Pi placeholder + ID/EN
+public/app.js       logika game + login Pi terverifikasi server + ID/EN
 public/styles.css   tema Bond Gold mobile
 public/license.html, privacy.html, terms.html, _headers (CSP)
+worker/src/index.js Cloudflare Worker: aset public + /api/auth/verify + /health
+worker/test/        tes Worker lokal (mock Pi /me)
+wrangler.toml       konfigurasi Worker bond-gold-pi (assets ./public)
+LICENSE             MIT, Copyright (c) 2026 Tatang Agus Rudiansyah
 tests/check.mjs     tes lokal sederhana
 ```
 
 ## Batasan jujur
 
-- Testnet/simulasi saja; pembayaran Pi belum aktif, tidak ada backend, tidak ada token BG on-chain
-- Belum masuk Pi Directory; login belum terverifikasi server
+- Testnet/simulasi saja; pembayaran Pi belum aktif (`/health` melaporkan `payments_enabled: false`), tidak ada token BG on-chain
+- Belum masuk Pi Directory; backend hanya verifikasi login Pi, state game tetap lokal
 - Poin tidak bisa ditukar dan tidak dijanjikan bernilai apa pun
