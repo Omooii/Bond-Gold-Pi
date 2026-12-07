@@ -265,3 +265,18 @@ main{flex:1;min-height:0;overflow-y:auto;padding:0}
 /* Smaller miner + richer gold/ruby/crystal material (static facets, light) */
 .gold-nuggets path,.ruby-shards path{stroke:rgba(69,26,3,.35);stroke-width:.8}
 .crystal-facets{pointer-events:none}
+
+/* Static background fix (Tatang video feedback): background diam total,
+   hanya miner + pickaxe yang bergerak. No parallax, no scene scale on
+   press, no animated rays/aura/sweep/particles/sparkles/dust/flames,
+   no ore shake. Gold/ruby/crystal facets stay as static material. */
+.mine{perspective:none}
+.mine:active{transform:none}
+.mine svg{transform:none}
+.mine .p-back,.mine .p-mid,.mine .p-front{transform:none;transition:none;will-change:auto}
+.god-rays,.facet-sweep,.hit-burst{display:none}
+.crystal-aura{animation:none;opacity:.55;transform:none}
+.floor-reflection{animation:none;opacity:.18}
+.lamp-halo,.flame,.beam,.sparkles path,.dust{animation:none}
+.mine.hit .ore,.mine.break .ore{animation:none}
+.pixel-pickaxe{filter:none}

@@ -306,29 +306,8 @@ function render() {
   );
 }
 
-// Smooth pseudo-3D parallax: pointer sets a target, rAF lerps toward it
-// and stops when settled (lightweight, no constant loop). Reduced-motion
-// users get no parallax at all.
-const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-let parallaxTarget = { x: 0, y: 0 }, parallaxCurrent = { x: 0, y: 0 }, parallaxRaf = 0;
-function parallaxFrame() {
-  parallaxRaf = 0;
-  const el = $("#dig");
-  parallaxCurrent.x += (parallaxTarget.x - parallaxCurrent.x) * 0.12;
-  parallaxCurrent.y += (parallaxTarget.y - parallaxCurrent.y) * 0.12;
-  el.style.setProperty("--px", parallaxCurrent.x.toFixed(3));
-  el.style.setProperty("--py", parallaxCurrent.y.toFixed(3));
-  if (Math.abs(parallaxTarget.x - parallaxCurrent.x) > 0.002 || Math.abs(parallaxTarget.y - parallaxCurrent.y) > 0.002) {
-    parallaxRaf = requestAnimationFrame(parallaxFrame);
-  }
-}
-$("#dig").addEventListener("pointermove", (event) => {
-  if (reducedMotion?.matches) return;
-  const r = event.currentTarget.getBoundingClientRect();
-  parallaxTarget.x = ((event.clientX - r.left) / r.width - 0.5) * 2;
-  parallaxTarget.y = ((event.clientY - r.top) / r.height - 0.5) * 2;
-  if (!parallaxRaf) parallaxRaf = requestAnimationFrame(parallaxFrame);
-}, { passive: true });
+// Background is intentionally static (Tatang feedback): no parallax.
+// Only the miner body/arms and pickaxe move during wind-up and strike.
 
 // Digging: tap the crystal several times (POW/CRACK/BANG/SMASH), it cracks
 // then breaks into ore (silver/gold/crystal) shown in an "ore obtained"
